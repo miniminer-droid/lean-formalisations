@@ -181,6 +181,33 @@ where the real difficulty lies are in the [folder's README](Formalisations/Erdos
 | `Erdos488.erdos_488_three_of_card_filter_le_three` | with 3 in place of 2, the conjecture holds whenever at most three elements `a` of `A` satisfy `6a ≤ n`, in particular whenever `n < 6 · min A` |
 | `Erdos488.erdos_488_three_of_windowConjecture` | if the window conjecture (every run of `n + 1` consecutive integers holds at most `2 f(n)` marked numbers) is true, the conjecture holds with 3 in place of 2 |
 
+### Erdős Problem 530 (open problem, partial results) — [`Formalisations/Erdos530/`](Formalisations/Erdos530/)
+
+This entry is also about an **open problem**, and the problem is **not solved here**. A set of
+numbers is a *Sidon set* if all sums of two of its members are different. Let `ℓ(N)` be the size
+of the Sidon set you are guaranteed to find inside any `N` real numbers. It is known that `ℓ(N)`
+grows like a constant times `√N`; the problem
+([number 530](https://www.erdosproblems.com/530)) asks whether `ℓ(N) ~ √N`, which is what the
+evenly spaced set `{1, …, N}` would give.
+
+| Lean name | Statement |
+| --- | --- |
+| `Erdos530.ell_values` | `ℓ(N) = 1, 2, 2, 3, 3, 3, 4, 4, 4, 4, 4, 5, 5, 5, 5, 5, 5` for `N = 1, …, 17` |
+| `Erdos530.ell_bounds_18_25` | `5 ≤ ℓ(N) ≤ 6` for `18 ≤ N ≤ 25` |
+| `Erdos530.ell_le_intervalSidon`, `Erdos530.ell_eq_intervalSidon` | `ℓ(N)` is at most the size of the largest Sidon set inside `{0, 1, …, N - 1}`, with equality for `N ≤ 17`: there the evenly spaced set is a worst case |
+| `Erdos530.hasSidon_four_iff` | six real numbers contain a Sidon set of four elements if and only if they are not evenly spaced |
+| `Erdos530.hasSidon_five_iff` | eleven real numbers contain a Sidon set of five elements if and only if they are not evenly spaced |
+
+The hardest single fact is that among any 12 real numbers there are always 5 forming a Sidon set.
+It is proved by a case analysis with 1,167 cases, found by a search program and checked inside
+Lean's kernel by a checker which is itself proved correct.
+
+**Scope, stated honestly:** the problem is about large `N` and remains open; seventeen exact values
+do not touch it. I found no earlier source for these small values, but could not read Riddell's
+1969 paper where the question was first asked. The folder's
+[README](Formalisations/Erdos530/README.md) explains the method, the earlier work and what is not
+done.
+
 ### Erdős Problem 699 (open problem, partial results) — [`Formalisations/Erdos699/`](Formalisations/Erdos699/)
 
 This entry is also about an **open problem**, and the problem is **not solved here**. Take two
@@ -226,32 +253,63 @@ statement exactly as it appears in Google DeepMind's formal-conjectures, where i
 open; I could not find another one. Parts (a) and (c) of Problem 700 are not addressed. The
 folder's [README](Formalisations/Erdos700/README.md) has the idea of the proof, links and credits.
 
-### Erdős Problem 530 (open problem, partial results) — [`Formalisations/Erdos530/`](Formalisations/Erdos530/)
+### Erdős Problem 709 (open problem, partial results) — [`Formalisations/Erdos709/`](Formalisations/Erdos709/)
 
-This entry is also about an **open problem**, and the problem is **not solved here**. A set of
-numbers is a *Sidon set* if all sums of two of its members are different. Let `ℓ(N)` be the size
-of the Sidon set you are guaranteed to find inside any `N` real numbers. It is known that `ℓ(N)`
-grows like a constant times `√N`; the problem
-([number 530](https://www.erdosproblems.com/530)) asks whether `ℓ(N) ~ √N`, which is what the
-evenly spaced set `{1, …, N}` would give.
+Take `n` different whole numbers, each at least 2, and a stretch of consecutive integers. How
+long must the stretch be, measured in units of the largest of the `n` numbers, to be sure that
+it contains a different multiple for each of them? Call the answer `f(n)`. Erdős and Surányi
+proved in 1959 that `f(n)` lies between a small power of `log n` and a multiple of `√n`, and
+asked for good bounds ([problem 709](https://www.erdosproblems.com/709)).
 
 | Lean name | Statement |
 | --- | --- |
-| `Erdos530.ell_values` | `ℓ(N) = 1, 2, 2, 3, 3, 3, 4, 4, 4, 4, 4, 5, 5, 5, 5, 5, 5` for `N = 1, …, 17` |
-| `Erdos530.ell_bounds_18_25` | `5 ≤ ℓ(N) ≤ 6` for `18 ≤ N ≤ 25` |
-| `Erdos530.ell_le_intervalSidon`, `Erdos530.ell_eq_intervalSidon` | `ℓ(N)` is at most the size of the largest Sidon set inside `{0, 1, …, N - 1}`, with equality for `N ≤ 17`: there the evenly spaced set is a worst case |
-| `Erdos530.hasSidon_four_iff` | six real numbers contain a Sidon set of four elements if and only if they are not evenly spaced |
-| `Erdos530.hasSidon_five_iff` | eleven real numbers contain a Sidon set of five elements if and only if they are not evenly spaced |
+| `Erdos709.exp_log_div_log_log_le` | `f(n) ≥ exp(log n / (128 · log log n))`, that is `n^(1/(128 · log log n))`, for every `n ≥ 16^128` |
+| `Erdos709.three_le_f`, `four_le_f`, `five_le_f`, `six_le_f`, `seven_le_f_of_quad` | `f(n) ≥ 3` for `n ≥ 6`, `≥ 4` for `n ≥ 17`, `≥ 5` for `n ≥ 70`, `≥ 6` for `n ≥ 559`, `≥ 7` for `n ≥ 2305` |
+| `Erdos709.hundredOne_le_f_of_quad`, `thousandOne_le_f_of_quad`, `millionOne_le_f_of_quad` | `f(n) ≥ 101` for `n ≥ 1.9 × 10^14`, `≥ 1001` for `n ≥ 5.0 × 10^25`, `≥ 1 000 001` for `n ≥ 2.5 × 10^67` |
+| `Erdos709.exp_sqrt_log_le` | `exp(√(log n) / 6) ≤ (3/2) · f(n)` for every `n ≥ 1` (weaker for large `n`, but with no restriction on `n`) |
+| `Erdos709.le_f_of_lines` | the method: a set of lines with distinct slopes which occupies, over the times `1, …, r`, fewer positions than there are lines gives `f(n) ≥ r + 1` |
+| `Erdos709.le_f_of_quadLines` | the arrangement of Green and Ruzsa (squares modulo a product of primes) as a statement about `f` |
+| `Erdos709.ersu_lower`, `Erdos709.van_doorn_lower` | the two lower bounds recorded for this problem in Google DeepMind's formal-conjectures, word for word as stated there (without proof); both follow from the above |
 
-The hardest single fact is that among any 12 real numbers there are always 5 forming a Sidon set.
-It is proved by a case analysis with 1,167 cases, found by a search program and checked inside
-Lean's kernel by a checker which is itself proved correct.
+The definitions of the problem are copied from the formal-conjectures statement.
 
-**Scope, stated honestly:** the problem is about large `N` and remains open; seventeen exact values
-do not touch it. I found no earlier source for these small values, but could not read Riddell's
-1969 paper where the question was first asked. The folder's
-[README](Formalisations/Erdos530/README.md) explains the method, the earlier work and what is not
-done.
+**Scope, stated honestly:** the problem is open and is *not* solved here: the true size of
+`f(n)` is still unknown, and no upper bound is proved. **The growth rate is not a new
+discovery.** It comes from an arrangement of Green and Ruzsa (2017), and a paper of Chen and
+Korsky from July 2026 ([arXiv:2607.26450](https://arxiv.org/abs/2607.26450)) on a sister
+problem already implies a bound of this strength for Problem 709, by the same route. I found
+that paper only after publishing a first version of this folder, which proved the weaker bound
+`exp(√(log n)/6)` and wrongly suggested that it was new. What I have not found elsewhere is a
+formal proof of these lower bounds, and explicit cases beyond the first; I could not read the
+discussion thread for the problem on erdosproblems.com. The folder's
+[README](Formalisations/Erdos709/README.md) explains the idea in plain words, gives examples
+that anyone can check, and says what is whose.
+
+### Erdős Problem 885 (open problem, partial results) — [`Formalisations/Erdos885/`](Formalisations/Erdos885/)
+
+A *factor difference* of a whole number `N` is `|a - b|` for a way of writing `N = a · b`.
+Erdős and Rosenfeld asked in 1997 whether, for every `k`, there are `k` numbers sharing at least
+`k` factor differences ([problem 885](https://www.erdosproblems.com/885)). This is known for
+`k ≤ 4` and open for `k = 5`.
+
+| Lean name | Statement |
+| --- | --- |
+| `Erdos885.mem_factorDifferenceSet_iff` | `d` is a factor difference of `n` if and only if `4n + d²` is a perfect square |
+| `Erdos885.hasCommon_iff_squareSumsets` | `m` numbers sharing `r` factor differences exist if and only if there are a set of `r` numbers and a set of `m + 1` numbers with every sum a perfect square |
+| `Erdos885.hasCommon_iff_dual` | `m` numbers sharing `r` differences exist if and only if `r - 1` numbers sharing `m + 1` differences exist; so the open case, 5 and 5, is the same question as 4 and 6 |
+| `Erdos885.hasCommon_three_six` | three numbers sharing six factor differences |
+| `Erdos885.hasCommon_five_four` | five numbers sharing four factor differences (one number more than the known case `k = 4`) |
+| `Erdos885.table1` … `Erdos885.table19` | 19 explicit triples of numbers sharing six factor differences, found by computer search |
+
+**Scope, stated honestly:** the problem is open and is *not* solved here. The two explicit
+examples come from a table of squares published by Salem Levinstein in November 2026 for a
+different-looking question (two sets of numbers with all sums square). What this folder adds:
+the proof that the two questions are the same, the symmetry above, and 18 further such
+tables found by an exhaustive computer search. The search (not checked in Lean) also shows that
+in the range covered there are no four numbers sharing five factor differences, which the case
+`k = 5` would need first; it lists the near misses. The folder's
+[README](Formalisations/Erdos885/README.md) says exactly what range that is, what we expect
+beyond it, and whose earlier work this builds on.
 
 ## Checking it yourself
 

@@ -88,6 +88,49 @@ connections on the internet.
 | `SophieGermain.fermat_first_case` | so there is no solution with none of `x`, `y`, `z` divisible by `p` |
 | `SophieGermain.dvd_mul_mul_of_add_add_eq_zero` | the symmetric form `xᵖ + yᵖ + zᵖ = 0` |
 
+### Maximum power transfer theorem — [`Formalisations/MaximumPower.lean`](Formalisations/MaximumPower.lean)
+
+Connect a battery or signal source to a load. Every real source has some internal resistance.
+The theorem (Jacobi, around 1840) says the load receives the most power exactly when its
+resistance equals the source's internal resistance. For alternating current, where resistance
+becomes a complex number called impedance, the best load is the "mirror image" (complex
+conjugate) of the source impedance. It is Wikidata [Q17103352](https://www.wikidata.org/wiki/Q17103352) on
+the 1000+ theorems list.
+
+**Why it matters:** this is the rule behind impedance matching in radio antennas, audio
+amplifiers and speakers, solar panel controllers and wireless charging.
+
+| Lean name | Statement |
+| --- | --- |
+| `MaximumPower.dcLoadPower_le` | DC: load power is at most `V² / (4 Rs)` |
+| `MaximumPower.dcLoadPower_eq_iff` | DC: the maximum is reached exactly when `Rl = Rs` |
+| `MaximumPower.acLoadPower_le` | AC: load power is at most `‖V‖² / (4 re Zs)` |
+| `MaximumPower.acLoadPower_eq_iff` | AC: the maximum is reached exactly when `Zl = conj Zs` |
+
+The physics is modelled by the standard circuit formulas (current = voltage / total impedance,
+power = current² × load resistance), stated as definitions at the top of the file.
+
+### Parallel axis theorem — [`Formalisations/ParallelAxis.lean`](Formalisations/ParallelAxis.lean)
+
+How hard it is to spin an object depends on the axis you spin it about; that difficulty is
+called the moment of inertia. The theorem (Huygens and Steiner) says: the moment of inertia about
+any axis equals the moment about the parallel axis through the centre of mass, plus the total
+mass times the squared distance between the two axes. So an object is always easiest to spin
+about an axis through its centre of mass. It is Wikidata
+[Q828284](https://www.wikidata.org/wiki/Q828284) on the 1000+ theorems list.
+
+**Why it matters:** engineers use it daily to compute how beams bend, how flywheels, wheels and
+robot arms respond to motors, and how spacecraft tumble.
+
+| Lean name | Statement |
+| --- | --- |
+| `ParallelAxis.momentOfInertia_eq` | `I(axis through a) = I(parallel axis through centre of mass) + M · d²` |
+| `ParallelAxis.momentOfInertia_le` | the axis through the centre of mass has the least moment of inertia |
+| `ParallelAxis.sum_mul_norm_sub_sq` | the same for the moment about a point instead of an axis |
+
+Proved for any finite collection of point masses in a space of any dimension. Continuous bodies
+(which need integrals) are not covered.
+
 ## Checking it yourself
 
 Install Lean via [elan](https://github.com/leanprover/elan), then run:
@@ -103,6 +146,12 @@ The Lean code was written by Claude (Anthropic's AI model) at the request of the
 who is not a mathematician. Correctness does not rest on trusting either of us: it rests on the
 Lean checker accepting the proof. What a human should still review is that the *statements* in the
 table above say what the theorem is meant to say.
+
+## A note on novelty
+
+None of these results was in Mathlib when they were written here (December 2026). Several large
+machine-generated Lean libraries now exist, and some of these theorems, or close relatives, may
+appear in them; no claim is made that these are the first Lean proofs anywhere.
 
 ## Licence
 

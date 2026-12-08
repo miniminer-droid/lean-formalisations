@@ -2,3 +2,5 @@ import Formalisations.StarOfDavid
 import Formalisations.LambekMoser
 import Formalisations.CohnCriterion
 import Formalisations.SophieGermain
+import Formalisations.MaximumPower
+import Formalisations.ParallelAxis

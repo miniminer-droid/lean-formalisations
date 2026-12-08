@@ -133,7 +133,11 @@ has infinitely many exceptions and no finite list of them can be complete.
   Math. Soc. Gaz. 5 (1978), 97–99: the problem, the proof that the gcd exceeds 1, and the
   observation that the strong form fails for `i = 2` at some powers of two.
 * The [forum thread](https://www.erdosproblems.com/forum/thread/699) on erdosproblems.com: a
-  search by Cong Lu for `n ≤ 10^7` that found the nine exceptions known at the time.
+  search by Cong Lu for `n ≤ 10^7` that found the nine exceptions known at the time. The thread is
+  also reported to contain an AI-assisted proof of the problem in the range `j ≤ 3i/2`. I could
+  not open the thread from the machine this was written on, so that is second-hand and I have not
+  compared it with the lemmas here. None of the results in this folder is restricted to that
+  range.
 * [OEIS A399402](https://oeis.org/A399402) (Paul J. Lee, 2026) and the repository
   [Paulee314/erdos699](https://github.com/Paulee314/erdos699): an exhaustive search for
   `n < 10^12` (no counterexample, no further exception), the families `2^k` for `k ≤ 62` and
@@ -146,8 +150,7 @@ proof of any of them elsewhere. Mathematically, the results for `i ≤ 2` are du
 Szekeres. I did not find the `i = 3` results, the structural lemmas in this form, or the
 exceptions from `2^67` onwards in the sources above, but the arguments are elementary and the
 mechanism behind the exceptions was described by Erdős and Szekeres, so they may well be known to
-specialists. Nobody other
-than the Lean checker has reviewed this work.
+specialists. Nobody other than the Lean checker has reviewed this work.
 
 ## Checking it yourself
 

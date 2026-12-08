@@ -26,6 +26,26 @@ listed (Wikidata [Q7601243](https://www.wikidata.org/wiki/Q7601243)) on the
 | `Nat.Choose.starOfDavid_gcd'` | the same in textbook indexing around `C(n, k)`, for `1 ≤ n`, `1 ≤ k` |
 | `Nat.Choose.starOfDavid_mul` | the two triangles have the same product (Hoggatt–Hansell identity) |
 
+### Lambek–Moser theorem — [`Formalisations/LambekMoser.lean`](Formalisations/LambekMoser.lean)
+
+Take any list of whole numbers that never decreases and grows without bound, `f(0), f(1), ...`.
+Build a second list `f*` by counting: `f*(j)` is how many entries of `f` are at most `j`. Now add
+each entry's position to it. The numbers `f(i) + i` and the numbers `f*(j) + j` together hit every
+whole number exactly once. For example `f(i) = i` gives the even numbers and the odd numbers.
+The theorem (J. Lambek and L. Moser, 1954) also says the reverse: every way of splitting the whole
+numbers into two infinite groups comes from such a pair. It is Wikidata
+[Q6481192](https://www.wikidata.org/wiki/Q6481192) on the 1000+ theorems list.
+
+| Lean name | Statement |
+| --- | --- |
+| `LambekMoser.isCompl_range` | the sets `{f i + i}` and `{f* j + j}` are complementary |
+| `LambekMoser.exists_of_infinite` | converse: every split of `ℕ` into two infinite sets arises this way |
+| `LambekMoser.dual_eq_ncard` | `f* j` really is the number of `i` with `f i ≤ j` |
+| `LambekMoser.dual_dual` | applying `*` twice gives back `f` |
+
+Numbers are indexed from 0 here; the textbook version indexes from 1, which is the same statement
+shifted by one.
+
 ## Checking it yourself
 
 Install Lean via [elan](https://github.com/leanprover/elan), then run:

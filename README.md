@@ -131,6 +131,26 @@ robot arms respond to motors, and how spacecraft tumble.
 Proved for any finite collection of point masses in a space of any dimension. Continuous bodies
 (which need integrals) are not covered.
 
+### Gauss–Markov theorem — [`Formalisations/GaussMarkov.lean`](Formalisations/GaussMarkov.lean)
+
+When you fit a straight line (or any linear model) through noisy data, the usual method is
+"least squares". The Gauss–Markov theorem explains why: among all methods that are linear in the
+data and correct on average, least squares has the smallest possible uncertainty. It is Wikidata
+[Q428134](https://www.wikidata.org/wiki/Q428134) on the 1000+ theorems list.
+
+**Why it matters:** least-squares regression is one of the most used tools in science, economics,
+engineering and machine learning. This theorem is the standard justification for it.
+
+| Lean name | Statement |
+| --- | --- |
+| `GaussMarkov.gauss_markov` | for every unbiased linear estimator `C`, `C Cᵀ − B Bᵀ` is positive semidefinite, where `B` is least squares |
+| `GaussMarkov.eq_ols_of_forall_eq` | least squares is the only estimator achieving the minimum |
+| `GaussMarkov.ols_mul`, `ols_mul_transpose` | least squares is unbiased, with covariance factor `(XᵀX)⁻¹` |
+
+**Scope, stated honestly:** this is the matrix-algebra heart of the theorem. The translation from
+probability ("unbiased" means `C X = 1`; the covariance is `σ² C Cᵀ`) is the standard textbook one
+and is described in the file but not itself formalised.
+
 ## Checking it yourself
 
 Install Lean via [elan](https://github.com/leanprover/elan), then run:

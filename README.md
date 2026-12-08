@@ -154,6 +154,34 @@ engineering and machine learning. This theorem is the standard justification for
 probability ("unbiased" means `C X = 1`; the covariance is `σ² C Cᵀ`) is the standard textbook one
 and is described in the file but not itself formalised.
 
+### Erdős Problem 201 (open problem, partial results) — [`Formalisations/Erdos201/`](Formalisations/Erdos201/)
+
+This entry is about an **open problem**, and the problem is **not solved here**. Call three
+numbers *equally spaced* when the middle one is exactly halfway between the other two. Riddell's
+function `G₃(N)` is the number of elements, no three of them equally spaced, that you are
+guaranteed to find in *any* set of `N` whole numbers. Erdős asked how it compares with `R₃(N)`,
+the best that can be done inside `{1, …, N}`, and whether the two are asymptotically equal
+([problem 201](https://www.erdosproblems.com/201)).
+
+| Lean name | Statement |
+| --- | --- |
+| `Erdos201.G_values` | `G₃(N) = 1, 2, 2, 3, 3, 4, 4, 4, 5, 5, 5, 6, 6` for `N = 1, …, 13`. For example, among any 12 whole numbers there are always 6 with no three equally spaced, and 6 is best possible |
+| `Erdos201.G_bounds_14_16` | `G₃(N)` is 6 or 7 for `N = 14, 15, 16` |
+| `Erdos201.G_lt_rothNumberNat` | `G₃(N) < R₃(N)` for `N = 5, 11, 13, 14, 15, 16`: for these `N` the set `{1, …, N}` is not the worst case |
+| `Erdos201.G_eq_rothNumberNat` | `G₃(N) = R₃(N)` for the other `N ≤ 12` |
+| `Erdos201.GReal_values`, `Erdos201.GReal_eq_G` | the same values hold for sets of real numbers, Riddell's original setting |
+| `Erdos201.le_G_iff` | the definition in words: `k ≤ G N` exactly when every set of `N` integers contains `k` elements with no three in arithmetic progression |
+
+The value at `N = 5` and the bound at `N = 14` are Riddell's (1969). I found no source for the
+other values, but I could not read Riddell's paper, so "new" here means "new as far as I can tell".
+
+**Scope, stated honestly:** the problem asks what happens as `N` grows without bound, and thirteen
+exact values do not answer that. Even `G₃(14)` is not determined here. The proofs that a guarantee
+always holds are large case analyses (6,186 cases for 12 numbers) found by a search program and
+checked inside Lean's kernel by a checker that is itself proved correct. The folder's
+[README](Formalisations/Erdos201/README.md) explains the method, the earlier work, and what is not
+done.
+
 ### Erdős Problem 488 (open problem, partial results) — [`Formalisations/Erdos488/`](Formalisations/Erdos488)
 
 Pick a few whole numbers and mark all of their multiples. Compare the fraction of marked numbers

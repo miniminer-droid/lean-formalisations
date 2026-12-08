@@ -20,3 +20,8 @@ import Formalisations.Erdos709.Basic
 import Formalisations.Erdos709.Tensor
 import Formalisations.Erdos709.Parabola
 import Formalisations.Erdos709.Growth
+import Formalisations.Erdos885.Basic
+import Formalisations.Erdos885.Duality
+import Formalisations.Erdos885.Grids
+import Formalisations.Erdos885.Sumsets
+import Formalisations.Erdos885.Tables

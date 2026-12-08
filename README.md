@@ -254,6 +254,32 @@ Li and Tang on a sister problem; what is added here is how to use it for long st
 folder's [README](Formalisations/Erdos709/README.md) explains the idea in plain words, gives an
 example with six numbers that anyone can check, and lists what was and was not verified.
 
+### Erdős Problem 885 (open problem, partial results) — [`Formalisations/Erdos885/`](Formalisations/Erdos885/)
+
+A *factor difference* of a whole number `N` is `|a - b|` for a way of writing `N = a · b`.
+Erdős and Rosenfeld asked in 1997 whether, for every `k`, there are `k` numbers sharing at least
+`k` factor differences ([problem 885](https://www.erdosproblems.com/885)). This is known for
+`k ≤ 4` and open for `k = 5`.
+
+| Lean name | Statement |
+| --- | --- |
+| `Erdos885.mem_factorDifferenceSet_iff` | `d` is a factor difference of `n` if and only if `4n + d²` is a perfect square |
+| `Erdos885.hasCommon_iff_squareSumsets` | `m` numbers sharing `r` factor differences exist if and only if there are a set of `r` numbers and a set of `m + 1` numbers with every sum a perfect square |
+| `Erdos885.hasCommon_iff_dual` | `m` numbers sharing `r` differences exist if and only if `r - 1` numbers sharing `m + 1` differences exist; so the open case, 5 and 5, is the same question as 4 and 6 |
+| `Erdos885.hasCommon_three_six` | three numbers sharing six factor differences |
+| `Erdos885.hasCommon_five_four` | five numbers sharing four factor differences (one number more than the known case `k = 4`) |
+| `Erdos885.table1` … `Erdos885.table19` | 19 explicit triples of numbers sharing six factor differences, found by computer search |
+
+**Scope, stated honestly:** the problem is open and is *not* solved here. The two explicit
+examples come from a table of squares published by Salem Levinstein in November 2026 for a
+different-looking question (two sets of numbers with all sums square). What this folder adds:
+the proof that the two questions are the same, the symmetry above, and 18 further such
+tables found by an exhaustive computer search. The search (not checked in Lean) also shows that
+in the range covered there are no four numbers sharing five factor differences, which the case
+`k = 5` would need first; it lists the near misses. The folder's
+[README](Formalisations/Erdos885/README.md) says exactly what range that is, what we expect
+beyond it, and whose earlier work this builds on.
+
 ## Checking it yourself
 
 Install Lean via [elan](https://github.com/leanprover/elan), then run:

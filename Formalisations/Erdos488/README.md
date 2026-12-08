@@ -1,7 +1,8 @@
 # Erdős Problem 488: partial results
 
 **The problem is open, and this folder does not solve it.** It contains new partial results,
-all checked by Lean with no `sorry`, plus a record of what was tried.
+all checked by Lean with no `sorry`, plus a record of what was tried and where the real
+difficulty seems to be.
 
 Problem page: <https://www.erdosproblems.com/488>.
 Official Lean statement: `FormalConjectures/ErdosProblems/488.lean` in
@@ -27,7 +28,10 @@ The factor 2 cannot be lowered: with `A = {a}`, `n = 2a − 1`, `m = 2a` the two
 
 ## What is proved here (Lean-checked)
 
-Everything below is in [`Basic.lean`](Basic.lean). `cnt A x` is `f(x)`.
+Three files. In all of them `cnt A x` is `f(x)`, and `Sharp A n m` is the inequality
+`f(m) · (n + 1) ≤ 2 · m · f(n)`. Every theorem depends only on Lean's three standard axioms.
+
+### [`Basic.lean`](Basic.lean): the sharp form and the peeling method
 
 | Lean name | What it says |
 | --- | --- |
@@ -39,12 +43,41 @@ Everything below is in [`Basic.lean`](Basic.lean). `cnt A x` is `f(x)`.
 | `Erdos488.sharp_of_sharp_sdiff` | A more general reduction: you may also delete every `a` for which more than half of its multiples up to `n` are multiples of no other element of `A`. |
 | `Erdos488.Sharp.insert`, `Erdos488.priv_ineq` | The "peeling lemma" behind both reductions. |
 
-All of these depend only on Lean's three standard axioms.
+### [`Small.lean`](Small.lean): every set of at most three numbers
 
-**How strong is this?** Modest. The case `n < 4 · min A` is a genuine but narrow slice of the
-problem, and the reduction does not make the remaining case easy. The equivalence with the
-`(n + 1)` form is, I think, the most useful piece: it replaces a strict inequality with a clean
-one that has exact equality cases, which is what an induction needs.
+| Lean name | What it says |
+| --- | --- |
+| `Erdos488.erdos_488_of_card_le_three` | **The conjecture is true for every set `A` with at most three elements** (official form plus `A.card ≤ 3`). |
+| `Erdos488.erdos_488_of_card_filter_le_three` | More generally, **the conjecture is true whenever at most three elements `a` of `A` satisfy `4a ≤ n`**. This contains the previous line and the case `n < 4 · min A`. |
+| `Erdos488.sharp_of_card_sdiff_le_three` | The same for the sharp form, when all but at most three elements can be deleted by the reductions of `Basic.lean`. |
+| `Erdos488.exists_peelable_of_card_le_three` | In every set of at most three numbers, some element can be "peeled" (see below). For larger sets this is an open strengthening of the problem. |
+| `Erdos488.t2_ineq` | The lemma behind it: if `s(k)` counts the `j ≤ k` divisible by neither `r₁` nor `r₂`, then `s(K)(q + 1) ≤ 2 K s(q)` for all `K ≥ q ≥ 1`, with **exactly one exception**: `{r₁, r₂} = {2, 3}`, `q = 4`, `K = 7`. |
+| `Erdos488.t2_ineq_fails`, `Erdos488.priv_pair_ineq_fails` | The exception is real, and it is the reason the element 12 of `{8, 9, 12}` cannot be peeled at `n = 56`, `m = 84`. |
+| `Erdos488.erdos_488_of_two_mem` | The conjecture is true whenever `2 ∈ A`. (This case was already known; see "What others have done".) |
+| `Erdos488.sharp_of_dense` | The sharp form is trivially true when at least half of the numbers up to `n + 1` are marked. |
+
+### [`Window.lean`](Window.lean): the window conjecture
+
+The **window conjecture** says: if `n ≥ max A`, then *every* run of `n + 1` consecutive
+integers contains at most `2 f(n)` marked numbers. It is a conjecture of this folder, not of
+Erdős, and it is **not proved in general**. The file states it (`Erdos488.WindowBound`,
+`Erdos488.WindowConjecture`), proves what it would give, and proves it in special cases.
+
+| Lean name | What it says |
+| --- | --- |
+| `Erdos488.WindowBound.sharp_of_dvd` | The window bound for `(A, n)` gives the sharp form of Erdős's inequality for every `m` that is a multiple of `n + 1`. |
+| `Erdos488.WindowBound.three`, `Erdos488.WindowBound.two_add_inv` | It gives Erdős's inequality with **3 in place of 2** for every `m > n`, and with `2 + 1/j` in place of 2 once `m ≥ j(n + 1)`. |
+| `Erdos488.erdos_488_three_of_windowConjecture` | So: *if* the window conjecture is true, the official statement holds with 3 in place of 2. |
+| `Erdos488.window_of_common_multiple`, `Erdos488.windowBound_of_dvd` | The window bound holds for every window that contains a common multiple of all elements of `A`; hence for all windows when `lcm A ≤ n + 1`. |
+| `Erdos488.windowBound_of_card_le_three` | **The window conjecture is true for sets of at most three numbers.** |
+| `Erdos488.windowBound_of_card_filter_le_three`, `Erdos488.windowBound_of_lt_six_mul` | It is true whenever at most three elements `a` of `A` satisfy `6a ≤ n`; in particular whenever `n < 6 · min A`. |
+| `Erdos488.windowBound_of_partners`, `Erdos488.windowBound_of_lcm` | It is true when every element of `A` shares a multiple `≤ n` with at most two other elements. |
+| `Erdos488.erdos_488_three_of_card_filter_le_three`, `Erdos488.erdos_488_three_of_lt_six_mul` | **Unconditional weak form:** the official statement with 3 in place of 2 holds whenever at most three elements `a` satisfy `6a ≤ n`, in particular whenever `n < 6 · min A`. |
+
+**How strong is all this?** Modest. Sets of three numbers, and the range `n < 4 · min A`, are
+genuine but small slices of the problem. The equivalence with the `(n + 1)` form is probably
+the most useful single piece: it replaces a strict inequality by a clean one that has exact
+equality cases, which is what an induction needs.
 
 ## Why these are true
 
@@ -71,50 +104,118 @@ inequality follows.
 this set (8 can be peeled instead), but no rule that treats one element at a time in a fixed
 order survives all examples.
 
+**Three numbers.** Whether `j·a` is already marked by another element `b` depends only on
+whether `r = b / gcd(a, b)` divides `j`. So with two other elements, `s(k)` counts the `j ≤ k`
+divisible by neither of two numbers `r₁, r₂`, and the two-modulus lemma `t2_ineq` says the
+needed inequality holds except when `{r₁, r₂} = {2, 3}`, `q = 4`, `K = 7`. In a set
+`{a, b, c}`, suppose `c` is in that exceptional position. Then one of the others, say `a`, has
+`a / gcd(a, c) = 2`, so `a = 2g` with `g = gcd(a, c)`. For `a` to be exceptional as well we
+would need `c = 3g` and `⌊n/c⌋ = ⌊n/a⌋ = 4`, that is `n ≥ 12g` and `n < 10g` at once. So `a`
+can be peeled instead, leaving a two-element set, which is handled the same way.
+
+**Windows.** The marked set is symmetric about any common multiple `y` of `A`: `y − j` is
+marked exactly when `j` is, and `y + j` is marked exactly when `j` is. So a window through `y`
+splits into two pieces that are copies of `[1, j]` and `[1, n − j]`, and one of the two is short
+enough to miss the largest marked number below `n`. For general windows the file peels
+generators as before; the window version of the peeling lemma works for `n < 6a`.
+
+## Proved on paper with a finite computer check, not yet in Lean
+
+**The conjecture holds whenever `n < 10 · min A`.** (Lean has this with 4 in place of 10.)
+One may assume no element of `A` divides another. Let `a` be the smallest element. For any
+other `b`, the number `r = b / gcd(a, b)` is at least 3: it is not 1 because `b` does not divide
+`a`, and `r = 2` would mean `b = 2a`. So `s(k)` counts the `j ≤ k` not divisible by any member
+of a set `R` of numbers `≥ 3`. Members of `R` larger than `q = ⌊n/a⌋ ≤ 9` only make the
+inequality easier, so the worst case is some `R ⊆ {3, ..., 9}`; `s` is periodic, so each such
+`R` is a finite check. [`explore/minrule.py`](explore/minrule.py) does it: no failure for
+`q ≤ 9`. Hence the smallest element can always be peeled, and one repeats. The constant 10 is
+best possible *for this rule*: for `A = {6, 8, 9, 15, 21}`, `n = 65`, `m = 228` the element 6
+has `P(65) = 2`, `P(228) = 14`, and `14 · 66 = 924 > 912 = 2 · 228 · 2`.
+
 ## Computer experiments
 
 Programs are in [`explore/`](explore). They are evidence, not proof.
 
 * `search1.c`: every set `A ⊆ [1, 24]` with no element dividing another (59,264 sets), every
   `n` from `max A` to `12 · max A`, every `m ≤ 2048`. No counterexample. The ratio
-  `f(m)(n + 1) / (2 m f(n))` reaches 1 only for one-element sets. With `q = ⌊n / max A⌋`, the
-  largest ratios found were 3/4 (`q = 2`), 2/3 (`q = 3`), 5/8 (`q = 4`), and then
-  `A = {q, q + 1}`, `n = q² + 2q − 1`, `m = q(2q + 1)` for `q = 5, ..., 11` (0.6045, 0.5897, ...).
-* In the same search, in every case at least one element of `A` could be peeled (0 exceptions).
-* `window.c`: the window conjecture below, for all such sets inside `[2, 22]` with
-  `lcm(A) ≤ 100000`, `n` up to `6 · max A`, every window position: 978,549 cases, 0 failures.
-* `rand1.c`, `search2.c`, `search3.c`, `check_peel.py`: random tests on larger sets and checks
-  of individual lemmas.
+  `f(m)(n + 1) / (2 m f(n))` reaches 1 only for one-element sets.
+* `exhaust.c`: every such set inside `[2, 22]` with `lcm ≤ 60000`, `n` up to `11 · max A`, and
+  *all* `m` (exact, by periodicity): 1,636,734 cases. In every case some element can be peeled
+  for all `m` at once. The rule "peel the element with the largest fraction of private
+  multiples up to `n`" never failed. The rule "peel the smallest or the largest" fails, first at
+  `A = {6, 8, 9, 11, 14, 15}`, `n = 73`.
+* `window.c`: the window conjecture for all such sets inside `[2, 22]` with `lcm ≤ 100000`,
+  `n` up to `6 · max A`, every window position: 978,549 cases, no failure. `wc_exhaust.c` is a
+  second, independently written check (sets inside `[2, 20]`, 313,239 cases, no failure).
+  Equality is common and not limited to one-element sets, for example `A = {3, 4}`, `n = 5`,
+  and `A = {5, 6, 7}`, `n = 8`.
+* `two_moduli.py`, `three_moduli.py`: exceptions to the two- and three-modulus versions of the
+  peeling inequality. With three moduli there are infinitely many: `(2, 3, 5)` at `q = 6`, and
+  `(2, 3, r)` at `q = 4`, `K = 7` for every `r ≥ 11` coprime to 6. A proof for four-element
+  sets along the same lines looks possible but long.
+* `verify_claims.py`: an independent recount of the specific numbers quoted in this README.
+* `ivl488.c`, `verify_interval.py`: the "interval family" described below.
 
-## Three stronger conjectures the experiments suggest
+## The three stronger conjectures: where they stand
 
-Each would imply Erdős's conjecture, or most of it. None is proved; none failed any test.
+The first version of this write-up listed three stronger statements suggested by experiment.
 
 1. **A peelable element always exists.** For every `A` and `m > n ≥ max A` some `a ∈ A`
    satisfies `P_a(m)(n + 1) ≤ 2 m P_a(n)`, where `P_a` counts multiples of `a` that are
    multiples of no other element. This gives the conjecture by induction on `|A|`.
+   *Status: proved for `|A| ≤ 3` (Lean) and when `n < 10 · min A` (paper plus computer). No
+   counterexample in any search. Open in general.*
 2. **The "exactly one" version.** Let `U(x)` count the numbers up to `x` that are multiples of
-   exactly one element of `A`. Then `U(m)(n + 1) ≤ 2 m U(n)`. This implies conjecture 1.
-3. **The window conjecture.** For `n ≥ max A`, *every* run of `n + 1` consecutive integers
-   contains at most `2 f(n)` marked numbers. This gives the sharp form whenever `n + 1` divides
-   `m`, the limiting statement "density of `B` is at most `2 f(n)/(n + 1)`", and Erdős's
-   inequality with 3 in place of 2 for all `m`.
+   exactly one element of `A`; claim `U(m)(n + 1) ≤ 2 m U(n)`.
+   *Status: **false.*** For `A` = the 28 primes up to 107, `n = 445`, `m = 19291`:
+   `U(445) = 73`, `U(19291) = 6405`, and `6405 · 446 = 2,856,630 > 2,816,486 = 2 · 19291 · 73`.
+   (Erdős's inequality itself holds comfortably there.) So one cannot prove the conjecture by
+   adding up the peeling inequality over all elements at once.
+3. **The window conjecture.** *Status: stated in Lean and proved for `|A| ≤ 3`, for
+   `n < 6 · min A`, and in the other cases listed above. No counterexample. Open in general.*
+
+## Where the difficulty is
+
+For small sets the largest value of the ratio `f(m)(n + 1) / (2 m f(n))` with every element
+at most `n/4` is exactly 5/8. That is not the truth for large sets. Take `A` = **all integers
+in `(x/5, x]`**. Then the best ratio with `n ≥ 4x` is
+
+| `x` | 100 | 200 | 400 | 800 | 1600 |
+| --- | --- | --- | --- | --- | --- |
+| ratio | 0.5613 | 0.5748 | 0.5866 | 0.5962 | 0.6041 |
+
+(exact counts, `m` up to a finite bound; the first three were recomputed independently), and
+about 0.63 at `x = 102400` (a random-sampling estimate, not exact). The ratio keeps creeping
+up, by roughly 0.004 each time `x` doubles, with `n` near `0.4 x²`.
+
+For this family the marked numbers are "the numbers with a divisor in `(x/5, x]`". How many
+such numbers there are up to `N` is the *multiplication table problem*. Ford's theorem (2008)
+gives the order of magnitude, but not the constants, and Erdős's inequality for this family
+is a statement about exactly those constants: it says that the count up to about `x²` is at
+least half of what the long-run density predicts. I do not know how to prove that, and I do
+not know a reason it could not eventually fail for astronomically large `x`. Any full proof
+of the conjecture has to deal with this family.
 
 ## What was tried and did not work
 
 These are hand arguments and are not machine-checked.
 
-* Peeling in a fixed order. "Smallest first" and "largest first" fail on small examples found
-  by the search. "The element with most private multiples first" passed every computer test,
-  but a hand estimate shows it fails when `A` is all primes up to 1000 and `m` is very large.
+* Peeling in a fixed order. "Smallest first", "largest first" and "smallest or largest" fail
+  on small examples found by the search.
+* Adding the peeling inequality over all elements (the "exactly one" version): false, see
+  above.
 * Sending each marked number to its largest marked proper divisor, or splitting credit equally
-  among the elements dividing it. Neither gives the constant 2.
+  among the elements dividing it. Neither gives the constant 2. A marked number up to `m`
+  cannot in general be charged to one of its own divisors among the marked numbers up to `n`:
+  that scheme already fails for a single generator `a < n/9`.
 * Inclusion–exclusion and Bonferroni bounds: too lossy when `A` is large.
 * Induction on a prime dividing some elements, `f_A(x) = f_{A₀}(x) − f_{A₀}(x/p) + f_{A'}(x/p)`:
   needs a "relative" inequality that is false.
 * Proving the window conjecture for arbitrary shifts of each residue class. That generalisation
   is false (take `g · {primes ≤ 1000}` with distinct shifts mod `g`), so a proof has to use the
   fact that all classes pass through 0.
+* Restricting to "sparse" sets. Multiplying `A` by `g` and replacing `n` by `g(n + 1) − 1`
+  turns any example into a sparse one with the same counts, so nothing is gained.
 
 ## What others have done
 
@@ -127,19 +228,28 @@ counterexample, and regard even weakened versions of the problem as hard. The co
 database at [teorth/erdosproblems](https://github.com/teorth/erdosproblems) lists the problem as
 open ("falsifiable"), last updated 29 March 2026.
 
+Both of those proved cases are covered here: `2 ∈ A` by `erdos_488_of_two_mem`, and every
+three-element set by `erdos_488_of_card_le_three`.
+
 ## Caveats
 
-* I did not see the `(n + 1)` form, the case `n < 4 · min A` or the reduction in what I could
-  read of that thread or on the problem page, but I have not done a thorough literature
-  search. They may be known. Please read "new" as "not found by me".
+* I did not see the `(n + 1)` form, the case `n < 4 · min A`, the reduction, the result for all
+  three-element sets or the window conjecture in what I could read of that thread or on the
+  problem page, but I have not done a thorough literature search. They may be known. Please
+  read "new" as "not found by me".
 * Lean guarantees the proofs. A human should still check that the *statements* say what is
   claimed above; `Erdos488Statement` in `Basic.lean` is a copy of the official statement.
+* The section "Proved on paper" is not machine-checked, and the experiments are evidence only.
 * Nothing here has been posted to erdosproblems.com, Mathlib, or arXiv.
 
 ## Reproducing
 
-    lake build Formalisations.Erdos488.Basic
+    lake build Formalisations.Erdos488.Basic Formalisations.Erdos488.Small Formalisations.Erdos488.Window
 
     cd Formalisations/Erdos488/explore
     gcc -O2 -o search1 search1.c && ./search1 24 2048 12
-    gcc -O2 -o window window.c && ./window 22
+    gcc -O2 -o exhaust exhaust.c && ./exhaust 22 60000 11
+    gcc -O2 -o wc_exhaust wc_exhaust.c && ./wc_exhaust 20 30000 6
+    python3 minrule.py 11
+    python3 verify_claims.py
+    python3 verify_interval.py

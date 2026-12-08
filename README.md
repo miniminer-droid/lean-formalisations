@@ -161,16 +161,21 @@ up to `n` with the fraction up to a larger `m`. Erdős asked whether, once `n` i
 largest number picked, the second fraction is always less than twice the first.
 See [erdosproblems.com/488](https://www.erdosproblems.com/488).
 
-**Scope, stated honestly:** the problem is open and is *not* solved here. What is proved is a
-special case, a reduction, and an equivalent cleaner form of the conjecture. Details, computer
-experiments and failed approaches are in the [folder's README](Formalisations/Erdos488/README.md).
+**Scope, stated honestly:** the problem is open and is *not* solved here. What is proved is the
+conjecture for every set of at most three numbers and for `n < 4 · min A`, a reduction, an
+equivalent cleaner form, and special cases of a stronger "window" conjecture. Details, computer
+experiments, failed approaches and where the real difficulty lies are in the
+[folder's README](Formalisations/Erdos488/README.md).
 
 | Lean name | Statement |
 | --- | --- |
-| `Erdos488.erdos_488_of_lt_four_mul` | the conjecture holds whenever `n < 4 · min A` (official statement plus that one hypothesis) |
+| `Erdos488.erdos_488_of_card_le_three` | the conjecture holds for every set `A` with at most three elements (official statement plus that one hypothesis) |
+| `Erdos488.erdos_488_of_card_filter_le_three` | more generally, it holds whenever at most three elements `a` of `A` satisfy `4a ≤ n`; in particular (`erdos_488_of_lt_four_mul`) whenever `n < 4 · min A` |
 | `Erdos488.erdos_iff_sharp` | the conjecture is equivalent to `f(m) · (n + 1) ≤ 2 · m · f(n)`, where `f(x)` counts marked numbers up to `x` |
 | `Erdos488.sharp_of_sharp_filter` | to prove that inequality, every element `a` of `A` with `n < 4a` can be deleted |
 | `Erdos488.erdos_488_of_lcm` | the conjecture holds when no two elements of `A` share a multiple up to `n` |
+| `Erdos488.erdos_488_three_of_card_filter_le_three` | with 3 in place of 2, the conjecture holds whenever at most three elements `a` of `A` satisfy `6a ≤ n`, in particular whenever `n < 6 · min A` |
+| `Erdos488.erdos_488_three_of_windowConjecture` | if the window conjecture (every run of `n + 1` consecutive integers holds at most `2 f(n)` marked numbers) is true, the conjecture holds with 3 in place of 2 |
 
 ### Erdős Problem 699 (open problem, partial results) — [`Formalisations/Erdos699/`](Formalisations/Erdos699/)
 

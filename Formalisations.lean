@@ -8,6 +8,7 @@ import Formalisations.GaussMarkov
 import Formalisations.Erdos488.Basic
 import Formalisations.Erdos488.Small
 import Formalisations.Erdos488.Window
+import Formalisations.Erdos488.Multiplicity
 import Formalisations.Erdos699.Basic
 import Formalisations.Erdos699.SmallCases
 import Formalisations.Erdos699.Cubic

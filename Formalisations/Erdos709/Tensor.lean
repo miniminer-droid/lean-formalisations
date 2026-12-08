@@ -17,10 +17,11 @@ therefore enough: take `k` large.
 
 Proved here, with no `sorry`:
 
+* `le_f_of_tensorList` : the same for a product of several different configurations;
 * `three_le_f` : `f n ≥ 3` for every `n ≥ 6`  (six lines, slices of sizes 2 and 3);
-* `four_le_f`  : `f n ≥ 4` for every `n ≥ 28` (the square of a six-line configuration with
-  three slices of size 3; the six lines are a classical example of Ruzsa on sums and
-  differences).
+* `four_le_f_of_ruzsa` : `f n ≥ 4` for every `n ≥ 28` (the square of a six-line configuration
+  with three slices of size 3; the six lines are a classical example of Ruzsa on sums and
+  differences).  `Small.lean` improves 28 to 17.
 -/
 import Formalisations.Erdos709.Basic
 import Mathlib.Data.Finset.Prod
@@ -148,6 +149,58 @@ theorem le_f_of_uniform (L : Finset (ℕ × ℕ)) (r σ k n : ℕ)
       _ = r * σ ^ k := by simp
   exact le_f_of_tensorPow L r k n hinj (hsum.trans_lt h) (hsum.trans_lt hn)
 
+/-! ### Products of several configurations -/
+
+/-- The product of a list of line configurations. -/
+def tensorList : List (Finset (ℕ × ℕ)) → Finset (ℕ × ℕ)
+  | [] => {(0, 0)}
+  | L :: Ls => tensor (L.sup Prod.snd + 1) L (tensorList Ls)
+
+lemma injOn_tensorList : ∀ Ls : List (Finset (ℕ × ℕ)),
+    (∀ L ∈ Ls, Set.InjOn Prod.snd (L : Set (ℕ × ℕ))) →
+    Set.InjOn Prod.snd (tensorList Ls : Set (ℕ × ℕ))
+  | [], _ => by simp [tensorList]
+  | L :: Ls, h =>
+    injOn_tensor (h L List.mem_cons_self)
+      (injOn_tensorList Ls (fun L' hL' => h L' (List.mem_cons_of_mem _ hL'))) (lt_sup_succ L)
+
+lemma card_tensorList : ∀ Ls : List (Finset (ℕ × ℕ)),
+    (∀ L ∈ Ls, Set.InjOn Prod.snd (L : Set (ℕ × ℕ))) →
+    (tensorList Ls).card = (Ls.map Finset.card).prod
+  | [], _ => by simp [tensorList]
+  | L :: Ls, h => by
+    have h' : ∀ L' ∈ Ls, Set.InjOn Prod.snd (L' : Set (ℕ × ℕ)) :=
+      fun L' hL' => h L' (List.mem_cons_of_mem _ hL')
+    rw [tensorList, card_tensor (h L List.mem_cons_self) (injOn_tensorList Ls h')
+      (lt_sup_succ L), card_tensorList Ls h', List.map_cons, List.prod_cons]
+
+lemma card_slice_tensorList_le (t : ℕ) : ∀ Ls : List (Finset (ℕ × ℕ)),
+    (slice (tensorList Ls) t).card ≤ (Ls.map (fun L => (slice L t).card)).prod
+  | [] => by simp [tensorList, slice]
+  | L :: Ls => by
+    rw [List.map_cons, List.prod_cons]
+    exact (card_slice_tensor_le _ L (tensorList Ls) t).trans
+      (Nat.mul_le_mul_left _ (card_slice_tensorList_le t Ls))
+
+lemma points_tensorList_le (Ls : List (Finset (ℕ × ℕ))) (r : ℕ) :
+    points (tensorList Ls) r
+      ≤ ∑ t ∈ Finset.Icc 1 r, (Ls.map (fun L => (slice L t).card)).prod :=
+  Finset.sum_le_sum (fun t _ => card_slice_tensorList_le t Ls)
+
+/-- **Products of several configurations.**  If the configurations `L_1, …, L_j` have distinct
+slopes and `∑_t ∏_i σ_t(L_i) < ∏_i |L_i|`, where `σ_t(L)` is the number of points of the slice
+of `L` at time `t` and the sum is over the times `1, …, r`, then `f n ≥ r + 1` for every `n`
+larger than that sum. -/
+theorem le_f_of_tensorList (Ls : List (Finset (ℕ × ℕ))) (r n : ℕ)
+    (hinj : ∀ L ∈ Ls, Set.InjOn Prod.snd (L : Set (ℕ × ℕ)))
+    (h : ∑ t ∈ Finset.Icc 1 r, (Ls.map (fun L => (slice L t).card)).prod
+      < (Ls.map Finset.card).prod)
+    (hn : ∑ t ∈ Finset.Icc 1 r, (Ls.map (fun L => (slice L t).card)).prod < n) :
+    (r : ℝ) + 1 ≤ f n :=
+  le_f_of_lines (tensorList Ls) r n (injOn_tensorList Ls hinj)
+    ((points_tensorList_le Ls r).trans_lt (by rwa [card_tensorList Ls hinj]))
+    ((points_tensorList_le Ls r).trans_lt hn)
+
 /-! ### Two explicit configurations -/
 
 /-- Six lines whose slices at the times 1 and 2 are `{10, 11}` and `{12, 14, 18}`: five points
@@ -166,8 +219,9 @@ theorem three_le_f {n : ℕ} (hn : 6 ≤ n) : 3 ≤ f n := by
   norm_num at h ⊢
   exact h
 
-/-- **`f n ≥ 4` for every `n ≥ 28`.** -/
-theorem four_le_f {n : ℕ} (hn : 28 ≤ n) : 4 ≤ f n := by
+/-- `f n ≥ 4` for every `n ≥ 28`, from the square of Ruzsa's six lines.  (`Small.lean` improves
+28 to 17 with a different configuration.) -/
+theorem four_le_f_of_ruzsa {n : ℕ} (hn : 28 ≤ n) : 4 ≤ f n := by
   have h27 : ∑ t ∈ Finset.Icc 1 3, (slice ruzsaLines t).card ^ 2 = 27 := by decide
   have h := le_f_of_tensorPow ruzsaLines 3 2 n (Finset.card_image_iff.mp (by decide))
     (by rw [h27]; decide) (by omega)

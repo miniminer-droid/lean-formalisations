@@ -49,23 +49,28 @@ Every theorem below depends only on Lean's three standard axioms.
 | | `Erdos709.exists_bad_window` | The explicit stretch of integers behind that theorem. |
 | | `Erdos709.isAdmissible_self` | `n` itself is always a valid multiplier (so `f(n) ≤ n`-type statements make sense and `f(n)` is a genuine infimum). |
 | [`Tensor.lean`](Tensor.lean) | `Erdos709.le_f_of_tensorPow` | Examples can be multiplied together: if a configuration has `g` lines and `σ_t` positions at time `t`, and `σ_1^k + ⋯ + σ_r^k < g^k`, then `f(n) ≥ r + 1` for every `n > σ_1^k + ⋯ + σ_r^k`. |
+| | `Erdos709.le_f_of_tensorList` | The same for a product of several different configurations. |
 | | `Erdos709.three_le_f` | **`f(n) ≥ 3` for every `n ≥ 6`.** |
-| | `Erdos709.four_le_f` | **`f(n) ≥ 4` for every `n ≥ 28`.** |
+| [`Small.lean`](Small.lean) | `Erdos709.four_le_f` | **`f(n) ≥ 4` for every `n ≥ 17`** (17 lines, 16 positions). |
+| | `Erdos709.five_le_f` | **`f(n) ≥ 5` for every `n ≥ 70`** (a product of 5 lines and 14 lines). |
+| | `Erdos709.six_le_f` | **`f(n) ≥ 6` for every `n ≥ 559`** (a product of 9, 9 and 7 lines). |
 | [`Parabola.lean`](Parabola.lean) | `Erdos709.le_f_of_parabola` | A family of examples for every `r`: if `r · (s + r + 1)^k < (2s + r + 2)^k` then `f(n) ≥ r + 1` for every `n > r · (s + r + 1)^k`. |
-| | `Erdos709.five_le_f`, `Erdos709.eleven_le_f`, `Erdos709.twentyOne_le_f` | For instance `f(n) ≥ 5` for `n ≥ 4001`, `f(n) ≥ 11` for `n ≥ 44 774 561`, and `f(n) ≥ 21` for `n ≥ 352 468 336 641`. |
+| | `Erdos709.eleven_le_f`, `Erdos709.twentyOne_le_f` | For instance `f(n) ≥ 11` for `n ≥ 44 774 561`, and `f(n) ≥ 21` for `n ≥ 352 468 336 641`. |
 | | `Erdos709.pow_le_f` | **`f(n) ≥ (3/2)^k` whenever `n ≥ 3^(k²+k) / 2^(k²)`.** |
 | [`Growth.lean`](Growth.lean) | `Erdos709.exp_sqrt_log_le` | **`exp(√(log n) / 6) ≤ (3/2) · f(n)` for every `n ≥ 1`.** |
 | | `Erdos709.log_rpow_isLittleO_f` | **For every real `C`, `(log n)^C = o(f(n))`.** |
 | | `Erdos709.ersu_lower`, `Erdos709.van_doorn_lower` | The two known lower bounds recorded in `formal-conjectures` for this problem (`(log n)^c ≪ f(n)` for some `c > 0`, and `log n / log log n ≪ f(n)`), stated word for word as they are stated there. Both follow at once from the line above. In `formal-conjectures` they are stated without proof. |
 
 Some values, to give a feeling for the sizes. The second column is what the Lean theorems
-`le_f_of_parabola` and `pow_le_f` give; the third is `log n` for comparison.
+above give (the first four rows are the explicit small cases, the others come from
+`le_f_of_parabola` and `pow_le_f`); the third is `log n` for comparison.
 
 | `n` at least | `f(n)` at least | `log n` |
 | --- | --- | --- |
 | 6 | 3 | 1.8 |
-| 28 | 4 | 3.3 |
-| 4001 | 5 | 8.3 |
+| 17 | 4 | 2.8 |
+| 70 | 5 | 4.2 |
+| 559 | 6 | 6.3 |
 | 4.5 × 10^7 | 11 | 17.6 |
 | 3.5 × 10^11 | 21 | 26.6 |
 | 2.4 × 10^22 | 57.6 | 51.5 |
@@ -110,7 +115,15 @@ about sums and differences of sets), but that is 9 positions for 6 lines: not en
 **Multiplying examples.** Two configurations can be combined like the two digits of a
 two-digit number. The numbers of lines multiply, and the number of positions in each snapshot
 at most multiplies (`card_tensor`, `card_slice_tensor_le`). The square of the six-line example
-has 36 lines and at most `9 + 9 + 9 = 27` positions. This gives `f(n) ≥ 4` from `n = 28` on.
+has 36 lines and at most `9 + 9 + 9 = 27` positions. This gives `f(n) ≥ 4` from `n = 28` on
+(`four_le_f_of_ruzsa`).
+
+**Searching for small examples.** A computer search over small sets of positions
+([`explore/gadget.c`](explore/gadget.c)) found better configurations: 17 lines with only
+`6 + 4 + 6 = 16` positions over three snapshots, which gives `f(n) ≥ 4` from `n = 17` on, and
+pairs and triples of small configurations whose products give `f(n) ≥ 5` from `n = 70` on and
+`f(n) ≥ 6` from `n = 559` on. Lean does not trust the search: it recomputes the snapshots of
+each configuration from scratch (`Small.lean`).
 
 **A family for every number of snapshots.** Lines `u = 0, 1, …, D − 1` with slope
 `2(D − u)` and a suitable intercept are at position `(u − c)² + constant` at time `t`, where
@@ -135,9 +148,16 @@ of the six numbers are the five at offsets 210000, 210210, 420421, 420841 and 42
 start. Six numbers, five possible multiples: no choice of six different multiples exists.
 
 [`explore/realize.py`](explore/realize.py) produces this example and checks it by listing the
-multiples directly. It also builds the 36 numbers for the stretch of length 3.9997 times the
-largest (27 possible multiples). This check uses exact integer arithmetic and is independent of
-the Lean proof.
+multiples directly. It does the same for the larger examples:
+
+| numbers | length of the stretch / largest number | integers in the stretch divisible by any of them |
+| --- | --- | --- |
+| 6 | 2.99997 | 5 |
+| 17 | 3.99989 | 16 |
+| 70 | 4.99995 | 69 |
+| 567 | 5.99988 | 550 |
+
+This check uses exact integer arithmetic and is independent of the Lean proof.
 
 ## Relation to earlier work
 
@@ -159,8 +179,8 @@ Sources read on 8 December 2026.
   construction, and the parabola family.
 * The line configurations are the objects of the "sums and differences" problem studied by
   Bourgain, Katz and Tao, and Ruzsa: a set of lines whose snapshots at a few times are small but
-  whose slopes are all different. The six lines used for `four_le_f` are Ruzsa's example,
-  moved into the natural numbers.
+  whose slopes are all different. The six lines used for `four_le_f_of_ruzsa` are Ruzsa's
+  example, moved into the natural numbers.
 
 ## What I could not check
 
@@ -186,13 +206,18 @@ So "new" here means only: not found by me.
 * **Small values.** No upper bound for a small case is formalised here. That `f(n) ≥ 3` starts
   exactly at `n = 6` agrees with the theorem of van Doorn, Li and Tang (five numbers can always
   be matched in a stretch twice the largest); I have only checked `f(5) ≤ 2` by hand. The
-  threshold 28 for `f(n) ≥ 4` and the later thresholds are only upper bounds for the true
-  thresholds; better examples may well exist.
+  thresholds 17, 70 and 559 for `f(n) ≥ 4, 5, 6` are only upper bounds for the true thresholds:
+  the search that found them is heuristic, and examples of a different kind may exist.
 
 ## Files
 
 * [`Basic.lean`](Basic.lean): the problem, line configurations, the main theorem.
-* [`Tensor.lean`](Tensor.lean): products and powers of configurations; `f(n) ≥ 3`, `f(n) ≥ 4`.
+* [`Tensor.lean`](Tensor.lean): products and powers of configurations; `f(n) ≥ 3`.
+* [`Small.lean`](Small.lean): explicit small cases, `f(n) ≥ 4, 5, 6`.
 * [`Parabola.lean`](Parabola.lean): the parabola family; `f(n) ≥ (3/2)^k`.
 * [`Growth.lean`](Growth.lean): the growth statements with `exp`, `log` and `√`.
 * [`explore/realize.py`](explore/realize.py): exact-arithmetic check of the examples.
+* [`explore/gadget.c`](explore/gadget.c), [`scan.py`](explore/scan.py),
+  [`combine.py`](explore/combine.py), [`tolean.py`](explore/tolean.py): the search for small
+  configurations (simulated annealing), the search for good products, and the conversion to
+  Lean.

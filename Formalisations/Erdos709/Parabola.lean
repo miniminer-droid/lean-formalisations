@@ -22,7 +22,7 @@ Taking powers (see `Tensor.lean`) gives, with no `sorry`:
   `n ≥ (3 * r) ^ k`;
 * `pow_le_f` : **if `3 ^ (k ^ 2 + k) ≤ n * 2 ^ (k ^ 2)` then `f n ≥ (3/2) ^ k`.**
 
-For example `f n ≥ 5` for every `n ≥ 4001` (`five_le_f`), `f n ≥ 11` for every
+For example `f n ≥ 5` for every `n ≥ 4001` (`five_le_f_of_parabola`), `f n ≥ 11` for every
 `n ≥ 44774561` (`eleven_le_f`) and `f n ≥ 21` for every `n ≥ 352468336641` (`twentyOne_le_f`).
 -/
 import Formalisations.Erdos709.Tensor
@@ -107,8 +107,9 @@ theorem le_f_of_parabola (s r k n : ℕ)
   le_f_of_uniform (parabola s r) r (s + r + 1) k n (injOn_parabola s r)
     (fun t ht => card_slice_parabola_le s r t ht) (by rwa [card_parabola]) hn
 
-/-- For instance, `f n ≥ 5` for every `n ≥ 4001`. -/
-theorem five_le_f {n : ℕ} (hn : 4001 ≤ n) : 5 ≤ f n := by
+/-- For instance, `f n ≥ 5` for every `n ≥ 4001`.  (`Small.lean` does much better for this
+particular value, with configurations found by computer search.) -/
+theorem five_le_f_of_parabola {n : ℕ} (hn : 4001 ≤ n) : 5 ≤ f n := by
   have h := le_f_of_parabola 5 4 3 n (by norm_num) (by norm_num; omega)
   norm_num at h ⊢
   exact h

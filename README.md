@@ -239,7 +239,7 @@ asked for good bounds ([problem 709](https://www.erdosproblems.com/709)).
 | `Erdos709.exp_sqrt_log_le` | `exp(√(log n) / 6) ≤ (3/2) · f(n)` for every `n ≥ 1` |
 | `Erdos709.log_rpow_isLittleO_f` | `f(n)` grows faster than every power of `log n`: for every real `C`, `(log n)^C = o(f(n))` |
 | `Erdos709.pow_le_f` | `f(n) ≥ (3/2)^k` whenever `n ≥ 3^(k²+k) / 2^(k²)` |
-| `Erdos709.three_le_f`, `Erdos709.four_le_f`, `Erdos709.five_le_f` | `f(n) ≥ 3` for `n ≥ 6`, `f(n) ≥ 4` for `n ≥ 28`, `f(n) ≥ 5` for `n ≥ 4001` |
+| `Erdos709.three_le_f`, `Erdos709.four_le_f`, `Erdos709.five_le_f`, `Erdos709.six_le_f` | `f(n) ≥ 3` for `n ≥ 6`, `f(n) ≥ 4` for `n ≥ 17`, `f(n) ≥ 5` for `n ≥ 70`, `f(n) ≥ 6` for `n ≥ 559` |
 | `Erdos709.le_f_of_lines` | the method: a set of lines with distinct slopes which occupies, over the times `1, …, r`, fewer positions than there are lines gives `f(n) ≥ r + 1` |
 | `Erdos709.ersu_lower`, `Erdos709.van_doorn_lower` | the two known lower bounds, word for word as stated (without proof) in Google DeepMind's formal-conjectures; both follow from the above |
 

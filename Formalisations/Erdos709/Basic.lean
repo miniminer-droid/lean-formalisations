@@ -1,7 +1,7 @@
 /-
 Erdős Problem 709 (https://www.erdosproblems.com/709): lower bounds from "line configurations".
 
-The problem is OPEN.  This file does not solve it; it proves a new lower bound.
+The problem is OPEN.  This file does not solve it; it proves lower bounds.
 
 The problem.  Let `f n` be the least `c` such that for every set `A` of `n` integers, all at
 least 2, every block of at least `c * max A` consecutive integers contains distinct numbers

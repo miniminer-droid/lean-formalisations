@@ -16,6 +16,10 @@ power of `log n`.  Proved here, with no `sorry`:
 
 The constant `1/6` is not optimised; on paper the same construction gives
 `f n ≥ exp ((√(log 2) - ε) * √(log n))` for every `ε > 0` and all large `n`.
+
+A much stronger bound for large `n`, `f n ≥ exp (log n / (128 * log (log n)))`, is proved in
+`QuadraticGrowth.lean` from a different configuration (due to Green and Ruzsa).  The bound of
+this file is kept because it holds for every `n ≥ 1`.
 -/
 import Formalisations.Erdos709.Parabola
 import Mathlib.Analysis.Real.Sqrt

@@ -236,23 +236,27 @@ asked for good bounds ([problem 709](https://www.erdosproblems.com/709)).
 
 | Lean name | Statement |
 | --- | --- |
-| `Erdos709.exp_sqrt_log_le` | `exp(√(log n) / 6) ≤ (3/2) · f(n)` for every `n ≥ 1` |
-| `Erdos709.log_rpow_isLittleO_f` | `f(n)` grows faster than every power of `log n`: for every real `C`, `(log n)^C = o(f(n))` |
-| `Erdos709.pow_le_f` | `f(n) ≥ (3/2)^k` whenever `n ≥ 3^(k²+k) / 2^(k²)` |
-| `Erdos709.three_le_f`, `Erdos709.four_le_f`, `Erdos709.five_le_f`, `Erdos709.six_le_f` | `f(n) ≥ 3` for `n ≥ 6`, `f(n) ≥ 4` for `n ≥ 17`, `f(n) ≥ 5` for `n ≥ 70`, `f(n) ≥ 6` for `n ≥ 559` |
+| `Erdos709.exp_log_div_log_log_le` | `f(n) ≥ exp(log n / (128 · log log n))`, that is `n^(1/(128 · log log n))`, for every `n ≥ 16^128` |
+| `Erdos709.three_le_f`, `four_le_f`, `five_le_f`, `six_le_f`, `seven_le_f_of_quad` | `f(n) ≥ 3` for `n ≥ 6`, `≥ 4` for `n ≥ 17`, `≥ 5` for `n ≥ 70`, `≥ 6` for `n ≥ 559`, `≥ 7` for `n ≥ 2305` |
+| `Erdos709.hundredOne_le_f_of_quad`, `thousandOne_le_f_of_quad`, `millionOne_le_f_of_quad` | `f(n) ≥ 101` for `n ≥ 1.9 × 10^14`, `≥ 1001` for `n ≥ 5.0 × 10^25`, `≥ 1 000 001` for `n ≥ 2.5 × 10^67` |
+| `Erdos709.exp_sqrt_log_le` | `exp(√(log n) / 6) ≤ (3/2) · f(n)` for every `n ≥ 1` (weaker for large `n`, but with no restriction on `n`) |
 | `Erdos709.le_f_of_lines` | the method: a set of lines with distinct slopes which occupies, over the times `1, …, r`, fewer positions than there are lines gives `f(n) ≥ r + 1` |
-| `Erdos709.ersu_lower`, `Erdos709.van_doorn_lower` | the two known lower bounds, word for word as stated (without proof) in Google DeepMind's formal-conjectures; both follow from the above |
+| `Erdos709.le_f_of_quadLines` | the arrangement of Green and Ruzsa (squares modulo a product of primes) as a statement about `f` |
+| `Erdos709.ersu_lower`, `Erdos709.van_doorn_lower` | the two lower bounds recorded for this problem in Google DeepMind's formal-conjectures, word for word as stated there (without proof); both follow from the above |
 
 The definitions of the problem are copied from the formal-conjectures statement.
 
 **Scope, stated honestly:** the problem is open and is *not* solved here: the true size of
-`f(n)` is still unknown, and no upper bound is proved. The lower bounds I could find in print or
-online are of the size of `log n`, so this one appears to be new, but I could not read the
-discussion thread for the problem on erdosproblems.com, and "new" means only "not found by me".
-The basic idea (numbers whose multiples come in clusters) is in a March 2026 paper of van Doorn,
-Li and Tang on a sister problem; what is added here is how to use it for long stretches. The
-folder's [README](Formalisations/Erdos709/README.md) explains the idea in plain words, gives an
-example with six numbers that anyone can check, and lists what was and was not verified.
+`f(n)` is still unknown, and no upper bound is proved. **The growth rate is not a new
+discovery.** It comes from an arrangement of Green and Ruzsa (2017), and a paper of Chen and
+Korsky from July 2026 ([arXiv:2607.26450](https://arxiv.org/abs/2607.26450)) on a sister
+problem already implies a bound of this strength for Problem 709, by the same route. I found
+that paper only after publishing a first version of this folder, which proved the weaker bound
+`exp(√(log n)/6)` and wrongly suggested that it was new. What I have not found elsewhere is a
+formal proof of these lower bounds, and explicit cases beyond the first; I could not read the
+discussion thread for the problem on erdosproblems.com. The folder's
+[README](Formalisations/Erdos709/README.md) explains the idea in plain words, gives examples
+that anyone can check, and says what is whose.
 
 ### Erdős Problem 885 (open problem, partial results) — [`Formalisations/Erdos885/`](Formalisations/Erdos885/)
 

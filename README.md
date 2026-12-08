@@ -9,6 +9,9 @@ Every proof here compiles with no `sorry` (no gaps) and uses only Lean's three s
 The repository also holds partial results on open problems. Those sections are marked
 **open problem** and say exactly what is and is not proved.
 
+**New here?** [SUMMARY.md](SUMMARY.md) explains every result in plain English: what it says,
+what is proved, what is still open, and what is new.
+
 ## Contents
 
 ### Star of David theorem — [`Formalisations/StarOfDavid.lean`](Formalisations/StarOfDavid.lean)
@@ -154,6 +157,34 @@ engineering and machine learning. This theorem is the standard justification for
 probability ("unbiased" means `C X = 1`; the covariance is `σ² C Cᵀ`) is the standard textbook one
 and is described in the file but not itself formalised.
 
+### Erdős Problem 201 (open problem, partial results) — [`Formalisations/Erdos201/`](Formalisations/Erdos201/)
+
+This entry is about an **open problem**, and the problem is **not solved here**. Call three
+numbers *equally spaced* when the middle one is exactly halfway between the other two. Riddell's
+function `G₃(N)` is the number of elements, no three of them equally spaced, that you are
+guaranteed to find in *any* set of `N` whole numbers. Erdős asked how it compares with `R₃(N)`,
+the best that can be done inside `{1, …, N}`, and whether the two are asymptotically equal
+([problem 201](https://www.erdosproblems.com/201)).
+
+| Lean name | Statement |
+| --- | --- |
+| `Erdos201.G_values` | `G₃(N) = 1, 2, 2, 3, 3, 4, 4, 4, 5, 5, 5, 6, 6` for `N = 1, …, 13`. For example, among any 12 whole numbers there are always 6 with no three equally spaced, and 6 is best possible |
+| `Erdos201.G_bounds_14_16` | `G₃(N)` is 6 or 7 for `N = 14, 15, 16` |
+| `Erdos201.G_lt_rothNumberNat` | `G₃(N) < R₃(N)` for `N = 5, 11, 13, 14, 15, 16`: for these `N` the set `{1, …, N}` is not the worst case |
+| `Erdos201.G_eq_rothNumberNat` | `G₃(N) = R₃(N)` for the other `N ≤ 12` |
+| `Erdos201.GReal_values`, `Erdos201.GReal_eq_G` | the same values hold for sets of real numbers, Riddell's original setting |
+| `Erdos201.le_G_iff` | the definition in words: `k ≤ G N` exactly when every set of `N` integers contains `k` elements with no three in arithmetic progression |
+
+The value at `N = 5` and the bound at `N = 14` are Riddell's (1969). I found no source for the
+other values, but I could not read Riddell's paper, so "new" here means "new as far as I can tell".
+
+**Scope, stated honestly:** the problem asks what happens as `N` grows without bound, and thirteen
+exact values do not answer that. Even `G₃(14)` is not determined here. The proofs that a guarantee
+always holds are large case analyses (6,186 cases for 12 numbers) found by a search program and
+checked inside Lean's kernel by a checker that is itself proved correct. The folder's
+[README](Formalisations/Erdos201/README.md) explains the method, the earlier work, and what is not
+done.
+
 ### Erdős Problem 488 (open problem, partial results) — [`Formalisations/Erdos488/`](Formalisations/Erdos488)
 
 Pick a few whole numbers and mark all of their multiples. Compare the fraction of marked numbers
@@ -180,6 +211,33 @@ where the real difficulty lies are in the [folder's README](Formalisations/Erdos
 | `Erdos488.erdos_488_of_mean_mult` | the conjecture holds whenever the marked numbers up to `n` are divisible, on average, by at most 1.6 of the elements `a ≤ n/4` (when multiples are counted with repetition the inequality is easy: `tot_ineq_two`) |
 | `Erdos488.erdos_488_three_of_card_filter_le_three` | with 3 in place of 2, the conjecture holds whenever at most three elements `a` of `A` satisfy `6a ≤ n`, in particular whenever `n < 6 · min A` |
 | `Erdos488.erdos_488_three_of_windowConjecture` | if the window conjecture (every run of `n + 1` consecutive integers holds at most `2 f(n)` marked numbers) is true, the conjecture holds with 3 in place of 2 |
+
+### Erdős Problem 530 (open problem, partial results) — [`Formalisations/Erdos530/`](Formalisations/Erdos530/)
+
+This entry is also about an **open problem**, and the problem is **not solved here**. A set of
+numbers is a *Sidon set* if all sums of two of its members are different. Let `ℓ(N)` be the size
+of the Sidon set you are guaranteed to find inside any `N` real numbers. It is known that `ℓ(N)`
+grows like a constant times `√N`; the problem
+([number 530](https://www.erdosproblems.com/530)) asks whether `ℓ(N) ~ √N`, which is what the
+evenly spaced set `{1, …, N}` would give.
+
+| Lean name | Statement |
+| --- | --- |
+| `Erdos530.ell_values` | `ℓ(N) = 1, 2, 2, 3, 3, 3, 4, 4, 4, 4, 4, 5, 5, 5, 5, 5, 5` for `N = 1, …, 17` |
+| `Erdos530.ell_bounds_18_25` | `5 ≤ ℓ(N) ≤ 6` for `18 ≤ N ≤ 25` |
+| `Erdos530.ell_le_intervalSidon`, `Erdos530.ell_eq_intervalSidon` | `ℓ(N)` is at most the size of the largest Sidon set inside `{0, 1, …, N - 1}`, with equality for `N ≤ 17`: there the evenly spaced set is a worst case |
+| `Erdos530.hasSidon_four_iff` | six real numbers contain a Sidon set of four elements if and only if they are not evenly spaced |
+| `Erdos530.hasSidon_five_iff` | eleven real numbers contain a Sidon set of five elements if and only if they are not evenly spaced |
+
+The hardest single fact is that among any 12 real numbers there are always 5 forming a Sidon set.
+It is proved by a case analysis with 1,167 cases, found by a search program and checked inside
+Lean's kernel by a checker which is itself proved correct.
+
+**Scope, stated honestly:** the problem is about large `N` and remains open; seventeen exact values
+do not touch it. I found no earlier source for these small values, but could not read Riddell's
+1969 paper where the question was first asked. The folder's
+[README](Formalisations/Erdos530/README.md) explains the method, the earlier work and what is not
+done.
 
 ### Erdős Problem 699 (open problem, partial results) — [`Formalisations/Erdos699/`](Formalisations/Erdos699/)
 
@@ -226,6 +284,38 @@ statement exactly as it appears in Google DeepMind's formal-conjectures, where i
 open; I could not find another one. Parts (a) and (c) of Problem 700 are not addressed. The
 folder's [README](Formalisations/Erdos700/README.md) has the idea of the proof, links and credits.
 
+### Erdős Problem 709 (open problem, partial results) — [`Formalisations/Erdos709/`](Formalisations/Erdos709/)
+
+Take `n` different whole numbers, each at least 2, and a stretch of consecutive integers. How
+long must the stretch be, measured in units of the largest of the `n` numbers, to be sure that
+it contains a different multiple for each of them? Call the answer `f(n)`. Erdős and Surányi
+proved in 1959 that `f(n)` lies between a small power of `log n` and a multiple of `√n`, and
+asked for good bounds ([problem 709](https://www.erdosproblems.com/709)).
+
+| Lean name | Statement |
+| --- | --- |
+| `Erdos709.exp_log_div_log_log_le` | `f(n) ≥ exp(log n / (128 · log log n))`, that is `n^(1/(128 · log log n))`, for every `n ≥ 16^128` |
+| `Erdos709.three_le_f`, `four_le_f`, `five_le_f`, `six_le_f`, `seven_le_f_of_quad` | `f(n) ≥ 3` for `n ≥ 6`, `≥ 4` for `n ≥ 17`, `≥ 5` for `n ≥ 70`, `≥ 6` for `n ≥ 559`, `≥ 7` for `n ≥ 2305` |
+| `Erdos709.hundredOne_le_f_of_quad`, `thousandOne_le_f_of_quad`, `millionOne_le_f_of_quad` | `f(n) ≥ 101` for `n ≥ 1.9 × 10^14`, `≥ 1001` for `n ≥ 5.0 × 10^25`, `≥ 1 000 001` for `n ≥ 2.5 × 10^67` |
+| `Erdos709.exp_sqrt_log_le` | `exp(√(log n) / 6) ≤ (3/2) · f(n)` for every `n ≥ 1` (weaker for large `n`, but with no restriction on `n`) |
+| `Erdos709.le_f_of_lines` | the method: a set of lines with distinct slopes which occupies, over the times `1, …, r`, fewer positions than there are lines gives `f(n) ≥ r + 1` |
+| `Erdos709.le_f_of_quadLines` | the arrangement of Green and Ruzsa (squares modulo a product of primes) as a statement about `f` |
+| `Erdos709.ersu_lower`, `Erdos709.van_doorn_lower` | the two lower bounds recorded for this problem in Google DeepMind's formal-conjectures, word for word as stated there (without proof); both follow from the above |
+
+The definitions of the problem are copied from the formal-conjectures statement.
+
+**Scope, stated honestly:** the problem is open and is *not* solved here: the true size of
+`f(n)` is still unknown, and no upper bound is proved. **The growth rate is not a new
+discovery.** It comes from an arrangement of Green and Ruzsa (2017), and a paper of Chen and
+Korsky from July 2026 ([arXiv:2607.26450](https://arxiv.org/abs/2607.26450)) on a sister
+problem already implies a bound of this strength for Problem 709, by the same route. I found
+that paper only after publishing a first version of this folder, which proved the weaker bound
+`exp(√(log n)/6)` and wrongly suggested that it was new. What I have not found elsewhere is a
+formal proof of these lower bounds, and explicit cases beyond the first; I could not read the
+discussion thread for the problem on erdosproblems.com. The folder's
+[README](Formalisations/Erdos709/README.md) explains the idea in plain words, gives examples
+that anyone can check, and says what is whose.
+
 ### Erdős Problem 885 (open problem, partial results) — [`Formalisations/Erdos885/`](Formalisations/Erdos885/)
 
 A *factor difference* of a whole number `N` is `|a - b|` for a way of writing `N = a · b`.
@@ -251,6 +341,32 @@ in the range covered there are no four numbers sharing five factor differences, 
 `k = 5` would need first; it lists the near misses. The folder's
 [README](Formalisations/Erdos885/README.md) says exactly what range that is, what we expect
 beyond it, and whose earlier work this builds on.
+
+### Erdős Problem 963 (open problem, partial results) — [`Formalisations/Erdos963/`](Formalisations/Erdos963)
+
+Call a collection of numbers *independent* if no two different sub-collections have the same
+total (`{1, 2, 4}` is, `{1, 2, 3}` is not because `1 + 2 = 3`). Let `f(n)` be the number of
+independent numbers you are guaranteed to find among any `n` different real numbers. Erdős asked
+whether `f(n) ≥ ⌊log₂ n⌋` always: 8 numbers contain 3 independent ones, 16 contain 4, 32 contain
+5, and so on. See [erdosproblems.com/963](https://www.erdosproblems.com/963).
+
+**Scope, stated honestly:** the problem is open and is *not* solved here. What is proved is the
+conjecture for every `n ≤ 63`, and the exact value of `f(n)` for every `n ≤ 49`. A second attempt
+at the general case did not find a proof either; it pins down what is missing as a statement
+about odd numbers, and as a sharper statement about residues (the last two rows of the table,
+both conditional theorems). The proof method, the parts found by computer search (and why they
+need not be trusted), and what was tried without success are in the
+[folder's README](Formalisations/Erdos963/README.md).
+
+| Lean name | Statement |
+| --- | --- |
+| `Erdos963.erdos_963_of_le_63` | the conjecture `⌊log₂ n⌋ ≤ f(n)` holds for all `n ≤ 63` |
+| `Erdos963.exists_dissociated_of_card_le_63` | the same without `f`: any set of at most 63 real numbers contains `⌊log₂ |A|⌋` independent ones |
+| `Erdos963.min_log_five_le_f` | for every `n`, `f(n) ≥ min(⌊log₂ n⌋, 5)` |
+| `Erdos963.f_eq_zero`, …, `Erdos963.f_eq_five` | exact values: `f(n) = 0, 1, 2, 3, 4, 5` for `n` in `0–1`, `2–3`, `4–7`, `8–13`, `14–27`, `28–49` |
+| `Erdos963.f_eq_five_or_six` | `f(n)` is 5 or 6 for `50 ≤ n ≤ 63` |
+| `Erdos963.erdos_963_of_goodOdd` | **conditional:** *if* for every `j ≥ 4`, among any `2^j + 1` positive odd integers there are `j + 2` with no relation, *then* the conjecture holds for every `n` (the "if" part is not proved) |
+| `Erdos963.erdos_963_of_goodCyc` | **conditional:** *if* for every `j ≥ 4` and every modulus, among any `2^j` residues (nonzero, no two equal or opposite) there are `j + 1` with no relation, *then* the conjecture holds for every `n` (the "if" part is not proved; no counterexample for moduli up to 128 when `j ≤ 4`) |
 
 ## Checking it yourself
 

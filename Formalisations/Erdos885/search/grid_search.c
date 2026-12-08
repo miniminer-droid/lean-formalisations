@@ -30,6 +30,7 @@
 #include <omp.h>
 typedef unsigned long long u64; typedef unsigned int u32; typedef unsigned __int128 u128;
 typedef struct { u64 b; u32 x; u32 hk; } rec;   // hk: 32-bit hash of b, the sort key
+typedef struct { u32 p, end, h; } pe;           // one (partner, heavy b) incidence
 static u32 *spf; static u32 Xmax; static int MINB=3, EXTMIN=5; static const u64 YMAX=3000000000ULL;
 #define MINP 2      /* rows in the box besides X1 */
 #define KMAX 4096   /* columns of one row triple */
@@ -97,8 +98,9 @@ int main(int argc,char**argv){
   {
     size_t cap=1<<22; rec *R=malloc(cap*sizeof(rec)); size_t tcap=1<<20; rec *T=malloc(tcap*sizeof(rec));
     unsigned char *cntb=malloc((size_t)1<<HB); u64 *divs=malloc(sizeof(u64)*(1<<20)); u64 *edv=malloc(sizeof(u64)*(1<<21));
-    u32 *Lhead=malloc(sizeof(u32)*(Xmax+3)); u32 *pos=malloc(sizeof(u32)*(Xmax+3)); size_t Lcap=1<<20; u32 *Litems=malloc(sizeof(u32)*Lcap);
-    u32 *cy=calloc(Xmax+3,sizeof(u32)); u32 *touched=malloc(sizeof(u32)*(Xmax+3)); u64 *grp=malloc(sizeof(u64)*KMAX);
+    u32 *Lhead=malloc(sizeof(u32)*(Xmax+3)); u32 *pos=malloc(sizeof(u32)*(Xmax+3)); size_t Lcap=1<<20; pe *Litems=malloc(sizeof(pe)*Lcap);
+    u32 *PL=malloc(sizeof(u32)*Lcap); size_t ocap=1<<18; u32 *off=malloc(sizeof(u32)*ocap);
+    unsigned short *cy=calloc(Xmax+3,sizeof(unsigned short)); u32 *touched=malloc(sizeof(u32)*(Xmax+3)); u64 *grp=malloc(sizeof(u64)*KMAX);
     #pragma omp for schedule(dynamic,1)
     for(u32 X1=lo;X1<=hi;X1++){
       size_t n=0; memset(cntb,0,(size_t)1<<HB);
@@ -131,23 +133,26 @@ int main(int argc,char**argv){
         i=j; }
       total_heavy+=nh;
       if(nh>=(size_t)MINB){
-        memset(Lhead,0,sizeof(u32)*(Xmax+3));   // partner -> list of heavy b's
-        size_t I=0; for(size_t h=0;h<nh;h++){ I+=hl[h]; for(size_t t=0;t<hl[h];t++) Lhead[A[hs[h]+t].x+1]++; }
+        // Compact copy of the partner lists: PL[off[h] .. off[h+1]) are the partners of heavy b number h.
+        size_t I=0; for(size_t h=0;h<nh;h++) I+=hl[h];
+        if(I+1>Lcap){ Lcap=2*(I+1); Litems=realloc(Litems,sizeof(pe)*Lcap); PL=realloc(PL,sizeof(u32)*Lcap); }
+        if(nh+1>ocap){ ocap=2*(nh+1); off=realloc(off,sizeof(u32)*ocap); }
+        memset(Lhead,0,sizeof(u32)*(Xmax+3));   // partner -> list of (heavy b, position of the partner in its list)
+        { size_t o=0; for(size_t h=0;h<nh;h++){ off[h]=(u32)o; for(size_t t=0;t<hl[h];t++){ u32 x=A[hs[h]+t].x; PL[o++]=x; Lhead[x+1]++; } } off[nh]=(u32)o; }
         for(u32 x=0;x<=Xmax+1;x++) Lhead[x+1]+=Lhead[x];
-        if(I>Lcap){ Lcap=2*I; Litems=realloc(Litems,sizeof(u32)*Lcap); }
         memcpy(pos,Lhead,sizeof(u32)*(Xmax+3));
-        for(size_t h=0;h<nh;h++) for(size_t t=0;t<hl[h];t++){ u32 x=A[hs[h]+t].x; Litems[pos[x]++]=(u32)h; }
+        for(size_t h=0;h<nh;h++) for(u32 o=off[h];o<off[h+1];o++){ pe *e=&Litems[pos[PL[o]]++]; e->p=o; e->end=off[h+1]; e->h=(u32)h; }
         // Row triples (X1, x, y) with >= MINB common columns: for every partner x count, for every
         // larger partner y, the heavy b's that contain both.
         for(u32 x=X1+1;x<=Xmax;x++){ u32 q0=Lhead[x], q1=Lhead[x+1]; if(q1-q0<(u32)MINB) continue;
           size_t nt=0;
-          for(u32 q=q0;q<q1;q++){ u32 h=Litems[q]; size_t base=hs[h];
-            for(size_t t=hl[h];t-- >0;){ u32 y=A[base+t].x; if(y<=x) break; if(cy[y]++==0) touched[nt++]=y; } }
+          for(u32 q=q0;q<q1;q++){ u32 e=Litems[q].end;
+            for(u32 o=Litems[q].p+1;o<e;o++){ u32 y=PL[o]; if(cy[y]++==0) touched[nt++]=y; } }
           for(size_t tt=0;tt<nt;tt++){ u32 y=touched[tt]; u32 k=cy[y]; cy[y]=0; if(k<(u32)MINB) continue;
             // the k common columns of the rows X1, x, y
             size_t kk=0;
-            for(u32 q=q0;q<q1 && kk<KMAX;q++){ u32 h=Litems[q]; size_t base=hs[h];
-              for(size_t t=hl[h];t-- >0;){ u32 z=A[base+t].x; if(z<y) break; if(z==y){ grp[kk++]=A[base].b; break; } } }
+            for(u32 q=q0;q<q1 && kk<KMAX;q++){ u32 e=Litems[q].end;
+              for(u32 o=Litems[q].p+1;o<e;o++){ u32 z=PL[o]; if(z>y) break; if(z==y){ grp[kk++]=A[hs[Litems[q].h]].b; break; } } }
             // every set of MINB columns of this group, then larger sets while there are >= EXTMIN rows
             int sel[8]; u64 bl[8]; u64 out[64]; int depth=0; sel[0]=-1;
             while(depth>=0){

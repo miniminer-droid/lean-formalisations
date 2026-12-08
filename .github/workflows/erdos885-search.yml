@@ -2,13 +2,13 @@ name: Erdős 885 grid search
 
 # A long computer search, run here instead of on a laptop or in a cloud sandbox.
 # The range is split into 40 jobs (see search/chunk.py); GitHub runs up to 20 at a time.
-# It only runs on the branch erdos-885-search, when the search files change.
+# It only runs on the branch erdos-885-search, and only when the parameter file
+# Formalisations/Erdos885/search/run.env changes (or when started by hand).
 on:
   push:
     branches: [erdos-885-search]
     paths:
-      - 'Formalisations/Erdos885/search/**'
-      - '.github/workflows/erdos885-search.yml'
+      - 'Formalisations/Erdos885/search/run.env'
   workflow_dispatch:
 
 permissions:

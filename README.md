@@ -46,6 +46,48 @@ numbers into two infinite groups comes from such a pair. It is Wikidata
 Numbers are indexed from 0 here; the textbook version indexes from 1, which is the same statement
 shifted by one.
 
+### Cohn's irreducibility criterion — [`Formalisations/CohnCriterion.lean`](Formalisations/CohnCriterion.lean)
+
+Take a prime number, say 1997, and use its digits as the coefficients of a polynomial:
+`x³ + 9x² + 9x + 7`. Cohn's criterion says this polynomial can never be factored into smaller
+polynomials with whole-number coefficients. The same holds for the digits of a prime written in
+any base. It is Wikidata [Q2269888](https://www.wikidata.org/wiki/Q2269888) on the 1000+ theorems
+list.
+
+**Scope, stated honestly:** this file proves the criterion for every base `b ≥ 3`, which includes
+Cohn's original base 10. Base 2 is also true but needs a finer argument and is *not* proved here.
+
+**Why it matters:** polynomials that cannot be factored are the building blocks for finite
+fields, which underpin error-correcting codes (QR codes, CDs, deep-space links) and much of
+modern cryptography. Cohn's criterion is a simple recipe for producing such polynomials from
+prime numbers.
+
+| Lean name | Statement |
+| --- | --- |
+| `Cohn.irreducible_ofDigits` | for a prime `p` and base `b ≥ 3`, the digit polynomial of `p` is irreducible over `ℤ` |
+| `Cohn.irreducible_ofDigits_ten` | the base-10 case |
+| `Cohn.irreducible_of_prime_eval` | if `f` has coefficients in `[0, b)`, `b ≥ 3`, and `f(b)` is prime, then `f` is irreducible |
+| `Cohn.norm_lt_of_isRoot` | the supporting bound on where the complex roots of such a polynomial can lie |
+
+### Sophie Germain's theorem — [`Formalisations/SophieGermain.lean`](Formalisations/SophieGermain.lean)
+
+Fermat's Last Theorem says `xᵖ + yᵖ = zᵖ` has no solutions in positive whole numbers for `p > 2`.
+Around 1820 Sophie Germain made the first general progress on it: if `p` is an odd prime and
+`2p + 1` is also prime (such `p` are now called Sophie Germain primes: 3, 5, 11, 23, 29, ...),
+then in any whole-number solution, `p` must divide one of `x`, `y`, `z`. It is Wikidata
+[Q3527162](https://www.wikidata.org/wiki/Q3527162) on the 1000+ theorems list.
+
+**Why it matters:** besides its place in the 350-year story of Fermat's Last Theorem, the primes
+it is about are used in practice. Primes of the form `2p + 1` with `p` prime ("safe primes") are
+the recommended choice for Diffie–Hellman key exchange, one of the methods that secures
+connections on the internet.
+
+| Lean name | Statement |
+| --- | --- |
+| `SophieGermain.dvd_mul_mul_of_add_eq` | if `p` is an odd prime, `2p + 1` is prime and `xᵖ + yᵖ = zᵖ`, then `p ∣ x * y * z` |
+| `SophieGermain.fermat_first_case` | so there is no solution with none of `x`, `y`, `z` divisible by `p` |
+| `SophieGermain.dvd_mul_mul_of_add_add_eq_zero` | the symmetric form `xᵖ + yᵖ + zᵖ = 0` |
+
 ## Checking it yourself
 
 Install Lean via [elan](https://github.com/leanprover/elan), then run:

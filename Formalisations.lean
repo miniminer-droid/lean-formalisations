@@ -1,2 +1,4 @@
 import Formalisations.StarOfDavid
 import Formalisations.LambekMoser
+import Formalisations.CohnCriterion
+import Formalisations.SophieGermain

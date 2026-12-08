@@ -161,16 +161,70 @@ up to `n` with the fraction up to a larger `m`. Erdős asked whether, once `n` i
 largest number picked, the second fraction is always less than twice the first.
 See [erdosproblems.com/488](https://www.erdosproblems.com/488).
 
-**Scope, stated honestly:** the problem is open and is *not* solved here. What is proved is a
-special case, a reduction, and an equivalent cleaner form of the conjecture. Details, computer
-experiments and failed approaches are in the [folder's README](Formalisations/Erdos488/README.md).
+**Scope, stated honestly:** the problem is open and is *not* solved here. What is proved is the
+conjecture for every set of at most three numbers, for `n < 4 · min A`, for pairwise coprime
+sets whose reciprocals add up to at most 3/4, and whenever marked numbers up to `n` are
+divisible by few generators on average; also a reduction, an equivalent cleaner form, and
+special cases of a stronger "window" conjecture. Details, computer experiments (including a
+limit model in which the conjecture holds with only about 12% to spare), failed approaches and
+where the real difficulty lies are in the [folder's README](Formalisations/Erdos488/README.md).
 
 | Lean name | Statement |
 | --- | --- |
-| `Erdos488.erdos_488_of_lt_four_mul` | the conjecture holds whenever `n < 4 · min A` (official statement plus that one hypothesis) |
+| `Erdos488.erdos_488_of_card_le_three` | the conjecture holds for every set `A` with at most three elements (official statement plus that one hypothesis) |
+| `Erdos488.erdos_488_of_card_filter_le_three` | more generally, it holds whenever at most three elements `a` of `A` satisfy `4a ≤ n`; in particular (`erdos_488_of_lt_four_mul`) whenever `n < 4 · min A` |
 | `Erdos488.erdos_iff_sharp` | the conjecture is equivalent to `f(m) · (n + 1) ≤ 2 · m · f(n)`, where `f(x)` counts marked numbers up to `x` |
 | `Erdos488.sharp_of_sharp_filter` | to prove that inequality, every element `a` of `A` with `n < 4a` can be deleted |
 | `Erdos488.erdos_488_of_lcm` | the conjecture holds when no two elements of `A` share a multiple up to `n` |
+| `Erdos488.erdos_488_of_pairwise_coprime` | the conjecture holds for every set of pairwise coprime numbers whose reciprocals add up to at most 3/4; for example (`erdos_488_of_subset_primes`) for every set of primes between 7 and 83 |
+| `Erdos488.erdos_488_of_mean_mult` | the conjecture holds whenever the marked numbers up to `n` are divisible, on average, by at most 1.6 of the elements `a ≤ n/4` (when multiples are counted with repetition the inequality is easy: `tot_ineq_two`) |
+| `Erdos488.erdos_488_three_of_card_filter_le_three` | with 3 in place of 2, the conjecture holds whenever at most three elements `a` of `A` satisfy `6a ≤ n`, in particular whenever `n < 6 · min A` |
+| `Erdos488.erdos_488_three_of_windowConjecture` | if the window conjecture (every run of `n + 1` consecutive integers holds at most `2 f(n)` marked numbers) is true, the conjecture holds with 3 in place of 2 |
+
+### Erdős Problem 699 (open problem, partial results) — [`Formalisations/Erdos699/`](Formalisations/Erdos699/)
+
+This entry is also about an **open problem**, and the problem is **not solved here**. Take two
+entries `C(n, i)` and `C(n, j)` from the left half of the same row of Pascal's triangle, with
+`i < j`. Erdős and Szekeres asked in 1978 whether there is always a prime `p ≥ i` dividing both
+([problem 699](https://www.erdosproblems.com/699)), and whether one can even take `p > i` apart
+from exceptions (the "strong form").
+
+| Lean name | Statement |
+| --- | --- |
+| `Erdos699.erdos_699_three_of_lt` | the problem holds for `i = 3` unless a very large power of two divides `n`: it holds whenever `27 · 8^a < 5 (n - 1)(n - 2)`, where `2^a` is the largest power of two dividing `n` (roughly, whenever `2^a < 0.57 · n^(2/3)`) |
+| `Erdos699.erdos_699_three_of_not_sixteen_dvd` | in particular the problem holds for `i = 3` whenever `n` is not a multiple of 16 |
+| `Erdos699.erdos_699_three_central`, `Erdos699.erdos_699_four_central` | the problem holds for `i = 3` and for `i = 4` when `j = n/2` |
+| `Erdos699.erdos_699_of_le_two` | the problem holds for `i ≤ 2` (the Erdős–Szekeres theorem) |
+| `Erdos699.four_mul_pred_le_of_not_strictGood`, `Erdos699.ten_mul_pred_le_of_not_strictGood` | wherever the strong form fails, `n`, `n - 1` and `n - 2` are built mostly from primes `≤ i` |
+| `Erdos699.mem_exceptionalSet` | eleven explicit exceptions to the strong form with `n` a power of two, up to `n = 2^727` |
+
+Seven of the eleven exceptions (from `n = 2^67` on) lie beyond the published computer searches I
+could find. They are exceptions to the strong form only, not counterexamples to the problem.
+
+**Scope, stated honestly:** the problem remains open, including for `i = 3` when `n` is divisible
+by a very large power of two (for example when `n` is itself a power of two). The folder's
+[README](Formalisations/Erdos699/README.md) lists everything that is proved, the computer
+searches, what was tried without success, and the earlier work of others that this builds on.
+
+### Erdős Problem 700, part (b) (machine-checked proof of a known answer) — [`Formalisations/Erdos700/`](Formalisations/Erdos700/)
+
+For a whole number `n`, let `f(n)` be the smallest value of `gcd(n, C(n, k))` over `1 < k ≤ n/2`.
+Erdős and Szekeres asked in 1978 whether there are infinitely many composite `n` with
+`f(n) > √n` ([problem 700](https://www.erdosproblems.com/700), part (b)). The answer is yes.
+
+| Lean name | Statement |
+| --- | --- |
+| `Erdos700.erdos_700_parts_ii` | there are infinitely many composite `n` with `f(n)² > n` |
+| `Erdos700.f_eq` | `f(pqr) = pq` for primes `p < q < r` with `q - p < r - q` and `2 (r - p)² ≤ p` |
+| `Erdos700.exists_triple` | there are such prime triples beyond any bound |
+
+**Scope, stated honestly:** the answer to part (b) was found by other people earlier in 2026, and
+the mathematics is theirs (Patrick White with Claude; Liam Price with GPT; an elementary proof by
+Adam Tresmontant, which this follows). It was worked out again here before those sources were
+found, and no claim to the result is made. What this folder adds is a complete Lean proof of the
+statement exactly as it appears in Google DeepMind's formal-conjectures, where it was still marked
+open; I could not find another one. Parts (a) and (c) of Problem 700 are not addressed. The
+folder's [README](Formalisations/Erdos700/README.md) has the idea of the proof, links and credits.
 
 ### Erdős Problem 963 (open problem, partial results) — [`Formalisations/Erdos963/`](Formalisations/Erdos963)
 

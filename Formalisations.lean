@@ -19,4 +19,5 @@ import Formalisations.Erdos700.Main
 import Formalisations.Erdos885.Basic
 import Formalisations.Erdos885.Duality
 import Formalisations.Erdos885.Grids
+import Formalisations.Erdos885.Sumsets
 import Formalisations.Erdos885.Tables

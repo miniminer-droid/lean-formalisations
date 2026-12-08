@@ -172,6 +172,31 @@ experiments and failed approaches are in the [folder's README](Formalisations/Er
 | `Erdos488.sharp_of_sharp_filter` | to prove that inequality, every element `a` of `A` with `n < 4a` can be deleted |
 | `Erdos488.erdos_488_of_lcm` | the conjecture holds when no two elements of `A` share a multiple up to `n` |
 
+### Erdős Problem 699 (open problem, partial results) — [`Formalisations/Erdos699/`](Formalisations/Erdos699/)
+
+This entry is also about an **open problem**, and the problem is **not solved here**. Take two
+entries `C(n, i)` and `C(n, j)` from the left half of the same row of Pascal's triangle, with
+`i < j`. Erdős and Szekeres asked in 1978 whether there is always a prime `p ≥ i` dividing both
+([problem 699](https://www.erdosproblems.com/699)), and whether one can even take `p > i` apart
+from exceptions (the "strong form").
+
+| Lean name | Statement |
+| --- | --- |
+| `Erdos699.erdos_699_three_of_lt` | the problem holds for `i = 3` unless a very large power of two divides `n`: it holds whenever `27 · 8^a < 5 (n - 1)(n - 2)`, where `2^a` is the largest power of two dividing `n` (roughly, whenever `2^a < 0.57 · n^(2/3)`) |
+| `Erdos699.erdos_699_three_of_not_sixteen_dvd` | in particular the problem holds for `i = 3` whenever `n` is not a multiple of 16 |
+| `Erdos699.erdos_699_three_central`, `Erdos699.erdos_699_four_central` | the problem holds for `i = 3` and for `i = 4` when `j = n/2` |
+| `Erdos699.erdos_699_of_le_two` | the problem holds for `i ≤ 2` (the Erdős–Szekeres theorem) |
+| `Erdos699.four_mul_pred_le_of_not_strictGood`, `Erdos699.ten_mul_pred_le_of_not_strictGood` | wherever the strong form fails, `n`, `n - 1` and `n - 2` are built mostly from primes `≤ i` |
+| `Erdos699.mem_exceptionalSet` | eleven explicit exceptions to the strong form with `n` a power of two, up to `n = 2^727` |
+
+Seven of the eleven exceptions (from `n = 2^67` on) lie beyond the published computer searches I
+could find. They are exceptions to the strong form only, not counterexamples to the problem.
+
+**Scope, stated honestly:** the problem remains open, including for `i = 3` when `n` is divisible
+by a very large power of two (for example when `n` is itself a power of two). The folder's
+[README](Formalisations/Erdos699/README.md) lists everything that is proved, the computer
+searches, what was tried without success, and the earlier work of others that this builds on.
+
 ## Checking it yourself
 
 Install Lean via [elan](https://github.com/leanprover/elan), then run:

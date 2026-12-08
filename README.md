@@ -154,6 +154,34 @@ engineering and machine learning. This theorem is the standard justification for
 probability ("unbiased" means `C X = 1`; the covariance is `σ² C Cᵀ`) is the standard textbook one
 and is described in the file but not itself formalised.
 
+### Erdős Problem 201 (open problem, partial results) — [`Formalisations/Erdos201/`](Formalisations/Erdos201/)
+
+This entry is about an **open problem**, and the problem is **not solved here**. Call three
+numbers *equally spaced* when the middle one is exactly halfway between the other two. Riddell's
+function `G₃(N)` is the number of elements, no three of them equally spaced, that you are
+guaranteed to find in *any* set of `N` whole numbers. Erdős asked how it compares with `R₃(N)`,
+the best that can be done inside `{1, …, N}`, and whether the two are asymptotically equal
+([problem 201](https://www.erdosproblems.com/201)).
+
+| Lean name | Statement |
+| --- | --- |
+| `Erdos201.G_values` | `G₃(N) = 1, 2, 2, 3, 3, 4, 4, 4, 5, 5, 5, 6, 6` for `N = 1, …, 13`. For example, among any 12 whole numbers there are always 6 with no three equally spaced, and 6 is best possible |
+| `Erdos201.G_bounds_14_16` | `G₃(N)` is 6 or 7 for `N = 14, 15, 16` |
+| `Erdos201.G_lt_rothNumberNat` | `G₃(N) < R₃(N)` for `N = 5, 11, 13, 14, 15, 16`: for these `N` the set `{1, …, N}` is not the worst case |
+| `Erdos201.G_eq_rothNumberNat` | `G₃(N) = R₃(N)` for the other `N ≤ 12` |
+| `Erdos201.GReal_values`, `Erdos201.GReal_eq_G` | the same values hold for sets of real numbers, Riddell's original setting |
+| `Erdos201.le_G_iff` | the definition in words: `k ≤ G N` exactly when every set of `N` integers contains `k` elements with no three in arithmetic progression |
+
+The value at `N = 5` and the bound at `N = 14` are Riddell's (1969). I found no source for the
+other values, but I could not read Riddell's paper, so "new" here means "new as far as I can tell".
+
+**Scope, stated honestly:** the problem asks what happens as `N` grows without bound, and thirteen
+exact values do not answer that. Even `G₃(14)` is not determined here. The proofs that a guarantee
+always holds are large case analyses (6,186 cases for 12 numbers) found by a search program and
+checked inside Lean's kernel by a checker that is itself proved correct. The folder's
+[README](Formalisations/Erdos201/README.md) explains the method, the earlier work, and what is not
+done.
+
 ### Erdős Problem 488 (open problem, partial results) — [`Formalisations/Erdos488/`](Formalisations/Erdos488)
 
 Pick a few whole numbers and mark all of their multiples. Compare the fraction of marked numbers
@@ -162,10 +190,12 @@ largest number picked, the second fraction is always less than twice the first.
 See [erdosproblems.com/488](https://www.erdosproblems.com/488).
 
 **Scope, stated honestly:** the problem is open and is *not* solved here. What is proved is the
-conjecture for every set of at most three numbers and for `n < 4 · min A`, a reduction, an
-equivalent cleaner form, and special cases of a stronger "window" conjecture. Details, computer
-experiments, failed approaches and where the real difficulty lies are in the
-[folder's README](Formalisations/Erdos488/README.md).
+conjecture for every set of at most three numbers, for `n < 4 · min A`, for pairwise coprime
+sets whose reciprocals add up to at most 3/4, and whenever marked numbers up to `n` are
+divisible by few generators on average; also a reduction, an equivalent cleaner form, and
+special cases of a stronger "window" conjecture. Details, computer experiments (including a
+limit model in which the conjecture holds with only about 12% to spare), failed approaches and
+where the real difficulty lies are in the [folder's README](Formalisations/Erdos488/README.md).
 
 | Lean name | Statement |
 | --- | --- |
@@ -174,6 +204,8 @@ experiments, failed approaches and where the real difficulty lies are in the
 | `Erdos488.erdos_iff_sharp` | the conjecture is equivalent to `f(m) · (n + 1) ≤ 2 · m · f(n)`, where `f(x)` counts marked numbers up to `x` |
 | `Erdos488.sharp_of_sharp_filter` | to prove that inequality, every element `a` of `A` with `n < 4a` can be deleted |
 | `Erdos488.erdos_488_of_lcm` | the conjecture holds when no two elements of `A` share a multiple up to `n` |
+| `Erdos488.erdos_488_of_pairwise_coprime` | the conjecture holds for every set of pairwise coprime numbers whose reciprocals add up to at most 3/4; for example (`erdos_488_of_subset_primes`) for every set of primes between 7 and 83 |
+| `Erdos488.erdos_488_of_mean_mult` | the conjecture holds whenever the marked numbers up to `n` are divisible, on average, by at most 1.6 of the elements `a ≤ n/4` (when multiples are counted with repetition the inequality is easy: `tot_ineq_two`) |
 | `Erdos488.erdos_488_three_of_card_filter_le_three` | with 3 in place of 2, the conjecture holds whenever at most three elements `a` of `A` satisfy `6a ≤ n`, in particular whenever `n < 6 · min A` |
 | `Erdos488.erdos_488_three_of_windowConjecture` | if the window conjecture (every run of `n + 1` consecutive integers holds at most `2 f(n)` marked numbers) is true, the conjecture holds with 3 in place of 2 |
 
@@ -222,33 +254,63 @@ statement exactly as it appears in Google DeepMind's formal-conjectures, where i
 open; I could not find another one. Parts (a) and (c) of Problem 700 are not addressed. The
 folder's [README](Formalisations/Erdos700/README.md) has the idea of the proof, links and credits.
 
-### Erdős Problem 201 (open problem, partial results) — [`Formalisations/Erdos201/`](Formalisations/Erdos201/)
+### Erdős Problem 709 (open problem, partial results) — [`Formalisations/Erdos709/`](Formalisations/Erdos709/)
 
-This entry is about an **open problem**, and the problem is **not solved here**. Call three
-numbers *equally spaced* when the middle one is exactly halfway between the other two. Riddell's
-function `G₃(N)` is the number of elements, no three of them equally spaced, that you are
-guaranteed to find in *any* set of `N` whole numbers. Erdős asked how it compares with `R₃(N)`,
-the best that can be done inside `{1, …, N}`, and whether the two are asymptotically equal
-([problem 201](https://www.erdosproblems.com/201)).
+Take `n` different whole numbers, each at least 2, and a stretch of consecutive integers. How
+long must the stretch be, measured in units of the largest of the `n` numbers, to be sure that
+it contains a different multiple for each of them? Call the answer `f(n)`. Erdős and Surányi
+proved in 1959 that `f(n)` lies between a small power of `log n` and a multiple of `√n`, and
+asked for good bounds ([problem 709](https://www.erdosproblems.com/709)).
 
 | Lean name | Statement |
 | --- | --- |
-| `Erdos201.G_values` | `G₃(N) = 1, 2, 2, 3, 3, 4, 4, 4, 5, 5, 5, 6, 6` for `N = 1, …, 13`. For example, among any 12 whole numbers there are always 6 with no three equally spaced, and 6 is best possible |
-| `Erdos201.G_bounds_14_16` | `G₃(N)` is 6 or 7 for `N = 14, 15, 16` |
-| `Erdos201.G_lt_rothNumberNat` | `G₃(N) < R₃(N)` for `N = 5, 11, 13, 14, 15, 16`: for these `N` the set `{1, …, N}` is not the worst case |
-| `Erdos201.G_eq_rothNumberNat` | `G₃(N) = R₃(N)` for the other `N ≤ 12` |
-| `Erdos201.GReal_values`, `Erdos201.GReal_eq_G` | the same values hold for sets of real numbers, Riddell's original setting |
-| `Erdos201.le_G_iff` | the definition in words: `k ≤ G N` exactly when every set of `N` integers contains `k` elements with no three in arithmetic progression |
+| `Erdos709.exp_log_div_log_log_le` | `f(n) ≥ exp(log n / (128 · log log n))`, that is `n^(1/(128 · log log n))`, for every `n ≥ 16^128` |
+| `Erdos709.three_le_f`, `four_le_f`, `five_le_f`, `six_le_f`, `seven_le_f_of_quad` | `f(n) ≥ 3` for `n ≥ 6`, `≥ 4` for `n ≥ 17`, `≥ 5` for `n ≥ 70`, `≥ 6` for `n ≥ 559`, `≥ 7` for `n ≥ 2305` |
+| `Erdos709.hundredOne_le_f_of_quad`, `thousandOne_le_f_of_quad`, `millionOne_le_f_of_quad` | `f(n) ≥ 101` for `n ≥ 1.9 × 10^14`, `≥ 1001` for `n ≥ 5.0 × 10^25`, `≥ 1 000 001` for `n ≥ 2.5 × 10^67` |
+| `Erdos709.exp_sqrt_log_le` | `exp(√(log n) / 6) ≤ (3/2) · f(n)` for every `n ≥ 1` (weaker for large `n`, but with no restriction on `n`) |
+| `Erdos709.le_f_of_lines` | the method: a set of lines with distinct slopes which occupies, over the times `1, …, r`, fewer positions than there are lines gives `f(n) ≥ r + 1` |
+| `Erdos709.le_f_of_quadLines` | the arrangement of Green and Ruzsa (squares modulo a product of primes) as a statement about `f` |
+| `Erdos709.ersu_lower`, `Erdos709.van_doorn_lower` | the two lower bounds recorded for this problem in Google DeepMind's formal-conjectures, word for word as stated there (without proof); both follow from the above |
 
-The value at `N = 5` and the bound at `N = 14` are Riddell's (1969). I found no source for the
-other values, but I could not read Riddell's paper, so "new" here means "new as far as I can tell".
+The definitions of the problem are copied from the formal-conjectures statement.
 
-**Scope, stated honestly:** the problem asks what happens as `N` grows without bound, and thirteen
-exact values do not answer that. Even `G₃(14)` is not determined here. The proofs that a guarantee
-always holds are large case analyses (6,186 cases for 12 numbers) found by a search program and
-checked inside Lean's kernel by a checker that is itself proved correct. The folder's
-[README](Formalisations/Erdos201/README.md) explains the method, the earlier work, and what is not
-done.
+**Scope, stated honestly:** the problem is open and is *not* solved here: the true size of
+`f(n)` is still unknown, and no upper bound is proved. **The growth rate is not a new
+discovery.** It comes from an arrangement of Green and Ruzsa (2017), and a paper of Chen and
+Korsky from July 2026 ([arXiv:2607.26450](https://arxiv.org/abs/2607.26450)) on a sister
+problem already implies a bound of this strength for Problem 709, by the same route. I found
+that paper only after publishing a first version of this folder, which proved the weaker bound
+`exp(√(log n)/6)` and wrongly suggested that it was new. What I have not found elsewhere is a
+formal proof of these lower bounds, and explicit cases beyond the first; I could not read the
+discussion thread for the problem on erdosproblems.com. The folder's
+[README](Formalisations/Erdos709/README.md) explains the idea in plain words, gives examples
+that anyone can check, and says what is whose.
+
+### Erdős Problem 885 (open problem, partial results) — [`Formalisations/Erdos885/`](Formalisations/Erdos885/)
+
+A *factor difference* of a whole number `N` is `|a - b|` for a way of writing `N = a · b`.
+Erdős and Rosenfeld asked in 1997 whether, for every `k`, there are `k` numbers sharing at least
+`k` factor differences ([problem 885](https://www.erdosproblems.com/885)). This is known for
+`k ≤ 4` and open for `k = 5`.
+
+| Lean name | Statement |
+| --- | --- |
+| `Erdos885.mem_factorDifferenceSet_iff` | `d` is a factor difference of `n` if and only if `4n + d²` is a perfect square |
+| `Erdos885.hasCommon_iff_squareSumsets` | `m` numbers sharing `r` factor differences exist if and only if there are a set of `r` numbers and a set of `m + 1` numbers with every sum a perfect square |
+| `Erdos885.hasCommon_iff_dual` | `m` numbers sharing `r` differences exist if and only if `r - 1` numbers sharing `m + 1` differences exist; so the open case, 5 and 5, is the same question as 4 and 6 |
+| `Erdos885.hasCommon_three_six` | three numbers sharing six factor differences |
+| `Erdos885.hasCommon_five_four` | five numbers sharing four factor differences (one number more than the known case `k = 4`) |
+| `Erdos885.table1` … `Erdos885.table19` | 19 explicit triples of numbers sharing six factor differences, found by computer search |
+
+**Scope, stated honestly:** the problem is open and is *not* solved here. The two explicit
+examples come from a table of squares published by Salem Levinstein in November 2026 for a
+different-looking question (two sets of numbers with all sums square). What this folder adds:
+the proof that the two questions are the same, the symmetry above, and 18 further such
+tables found by an exhaustive computer search. The search (not checked in Lean) also shows that
+in the range covered there are no four numbers sharing five factor differences, which the case
+`k = 5` would need first; it lists the near misses. The folder's
+[README](Formalisations/Erdos885/README.md) says exactly what range that is, what we expect
+beyond it, and whose earlier work this builds on.
 
 ## Checking it yourself
 

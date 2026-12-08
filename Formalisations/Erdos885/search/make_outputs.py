@@ -1,6 +1,13 @@
 #!/usr/bin/env python3
 """Turn the raw search output (EXT lines) into: the list of primitive tables, a Lean file with the
-six-row tables, and summary numbers.  usage: make_outputs.py raw_results.txt Xmax outdir"""
+six-row tables, and summary numbers.
+
+usage: make_outputs.py raw_results.txt Xmax outdir [X1max [earlier_tables.txt]]
+
+With X1max the run is one in which the smallest row was limited to X1max (and three rows to
+Xmax); the list of tables is named accordingly.  With a list of tables from an earlier run, the
+six-row tables of that list keep their numbers in the Lean file, and the new ones are added
+after them."""
 import itertools
 import os
 import re
@@ -35,6 +42,8 @@ def load(fn):
     return seen
 
 raw, xmax, outdir = sys.argv[1], int(sys.argv[2]), sys.argv[3]
+x1max = int(sys.argv[4]) if len(sys.argv) > 4 else None
+earlier = sys.argv[5] if len(sys.argv) > 5 else None
 os.makedirs(outdir, exist_ok=True)
 seen = load(raw)
 by = {}
@@ -59,8 +68,13 @@ other = {k: v for k, v in by.items() if k not in ((5, 3), (6, 3))}
 print("other shapes:", {k: v for k, v in other.items()})
 bc = Counter(len(blocks(X, b)) for X, b in five)
 print("collinear blocks among 5-row tables:", sorted(bc.items()), "with at least one: %.1f%%" % (100*(1 - bc[0]/max(1, len(five)))))
-with open(os.path.join(outdir, f"tables_three_rows_up_to_{xmax}.txt"), "w") as f:
-    f.write(f"# Primitive tables with at least 5 rows and 3 columns, three rows <= {xmax}.\n")
+if x1max is None:
+    name, what = f"tables_three_rows_up_to_{xmax}.txt", f"three rows <= {xmax}"
+else:
+    name = f"tables_smallest_row_up_to_{x1max}_three_rows_up_to_{xmax}.txt"
+    what = f"smallest row <= {x1max} and three rows <= {xmax}"
+with open(os.path.join(outdir, name), "w") as f:
+    f.write(f"# Primitive tables with at least 5 rows and 3 columns, {what}.\n")
     f.write("# Each line: rows X | columns b ; every X^2 + b is a perfect square.\n")
     f.write("# The numbers b share the factor differences 2X.  Sorted by the largest row.\n")
     for k in sorted(by, reverse=True):
@@ -70,6 +84,16 @@ with open(os.path.join(outdir, f"tables_three_rows_up_to_{xmax}.txt"), "w") as f
 # Lean file for the tables with at least six rows (or four columns)
 big = [(X, b) for k in sorted(by, reverse=True) if k != (5, 3) for (X, b) in by[k]]
 big.sort(key=lambda t: (t[0][-1], t[0]))
+if earlier:
+    first = []
+    for line in open(earlier):
+        m = re.match(r'(\d+) rows, (\d+) columns: X = ([\d ]+) \| b = ([\d ]+)', line)
+        if m and (int(m.group(1)), int(m.group(2))) != (5, 3):
+            first.append((tuple(map(int, m.group(3).split())), tuple(map(int, m.group(4).split()))))
+    first.sort(key=lambda t: (t[0][-1], t[0]))
+    print("six-row tables of the earlier run:", len(first), "; also found in this run:",
+          sum(t in big for t in first), "; new in this run:", sum(t not in first for t in big))
+    big = first + [t for t in big if t not in first]
 L = []
 L.append('''/-
 Erdős Problem 885 (factor difference sets): the six-row tables found by the search.
@@ -87,7 +111,9 @@ language of the README these are the tables with six rows and three columns: the
 the columns `b`, and the differences are `2 X` for the rows `X`.
 
 The first one is Salem Levinstein's table (Zenodo, 27 November 2026,
-doi:10.5281/zenodo.24581044).  The others were found by the exhaustive search in `search/`.
+doi:10.5281/zenodo.24581044).  The others were found by the exhaustive searches in `search/`:
+tables 1 to 19 by the search with three rows up to 300,000, the later ones by the search with
+the smallest row up to 100,000 and three rows up to 1,000,000.
 -/
 
 namespace Erdos885

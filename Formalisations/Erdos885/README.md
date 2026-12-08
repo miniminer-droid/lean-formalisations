@@ -75,7 +75,7 @@ No `sorry`, standard axioms only (`propext`, `Classical.choice`, `Quot.sound`).
 | `Erdos885.hasCommon_three_six` | **3 by 6**: the numbers 4148640, 34418880, 300736800 share the six factor differences 2988, 4356, 5787, 11164, 17046, 23948 |
 | `Erdos885.hasCommon_five_four` | **5 by 4**: the numbers 10046592, 24561225, 115706752, 281637972, 564578560 share the four factor differences 5976, 10104, 24216, 69624 |
 | `Erdos885.erdos885For_four`, `Erdos885.erdos885For_three` | the known cases `k = 4` and `k = 3`, as consequences |
-| `Erdos885.table1` … `Erdos885.table19` | 19 explicit "3 by 6" examples: in each, three numbers share six factor differences (the tables of the search below) |
+| `Erdos885.table1` … `Erdos885.table29` | 29 explicit "3 by 6" examples: in each, three numbers share six factor differences (the tables of the searches below) |
 
 `Erdos885.factorDifferenceSet` and `Erdos885.Erdos885For` are word for word the definition and
 the statement used in
@@ -87,8 +87,8 @@ found by Salem Levinstein (Zenodo, 27 November 2026,
 [doi:10.5281/zenodo.24581044](https://doi.org/10.5281/zenodo.24581044)): six squares and four
 numbers whose 24 sums are all squares. That note is about sums of squares and does not mention
 this problem; reading the table as factor differences is our (small) contribution, and it gives
-one more factor difference, or one more number, than the known case `k = 4` has. Our search
-below finds the same table independently, and 18 more like it.
+one more factor difference, or one more number, than the known case `k = 4` has. Our searches
+below find the same table independently, and 28 more like it.
 
 ## The computer search (not checked in Lean)
 
@@ -109,18 +109,26 @@ works because two rows determine all their possible columns (they come from the 
 of `X₂² - X₁²`), and three columns determine all their possible rows (from the factorisations
 of one column). Tables that differ only by a common factor are counted once.
 
-| three rows up to | tables with exactly 5 rows (and 3 columns) | with exactly 6 rows (and 3 columns) | with 4 columns | with 7 rows |
+The program can also limit the smallest row. The third and largest run did that, to reach
+further in the part of the range where tables are most frequent: it finds every such table
+(columns below `9 · 10^18`, as before) whose **smallest row is at most 100,000 and which has two
+more rows up to 1,000,000**.
+
+| range searched | tables with exactly 5 rows (and 3 columns) | with exactly 6 rows (and 3 columns) | with 4 columns | with 7 rows |
 | --- | --- | --- | --- | --- |
-| 100,000 | 850 | 6 | none | none |
-| 300,000 | 2,386 | 19 | none | none |
+| three rows up to 100,000 | 850 | 6 | none | none |
+| three rows up to 300,000 | 2,386 | 19 | none | none |
+| smallest row up to 100,000 and two more rows up to 1,000,000 | 4,463 | 28 | none | none |
+| the last two ranges together | 4,546 | 29 | none | none |
 
 (For the bound 100,000 the limit on the columns is automatically satisfied. A table is counted
 with all the rows that fit its three columns, so the five-row tables inside a six-row table
 are not counted again.)
 
-So, in the range searched, **there is no "4 by 5" and therefore no solution of the case `k = 5`.**
+So, in the ranges searched, **there is no "4 by 5" and therefore no solution of the case `k = 5`.**
 That is a statement about a finite range, established by a program, not a proof of anything
-about the problem.
+about the problem. The third run was made in the hope of finding a "4 by 5"; by the rough count
+below its chance of success was between one in ten and one in five, and it did not find one.
 
 The six-row tables found (`X` are the rows, `b` the columns; each one gives "3 by 6" and
 "5 by 4" again):
@@ -146,6 +154,19 @@ The six-row tables found (`X` are the rows, `b` the columns; each one gives "3 b
 | 17 | 20152, 132209, 279224, 425656, 638792, 2412487 | 16464789440, 245403604160, 660836093120 |
 | 18 | 87780, 156180, 239880, 263508, 1088472, 2955480 | 31237747200, 152482726825, 519632064000 |
 | 19 | 13937, 24864, 139678, 588192, 938631, 4161696 | 15385043520, 34975886400, 1733301884160 |
+| 20 | 11160, 375720, 473401, 659835, 928440, 1752120 | 226958201424, 1763565696000, 5544770112000 |
+| 21 | 74640, 193200, 414925, 459760, 865200, 2092944 | 59270400000, 278189637264, 7576962120000 |
+| 22 | 41400, 242480, 579600, 1202040, 1506600, 2123100 | 123442790625, 863141400576, 1874638080000 |
+| 23 | 3128, 270453, 351645, 494872, 819672, 2893128 | 74530136016, 1081007894016, 5256096680016 |
+| 24 | 20235, 112011, 303411, 549195, 600115, 3782539 | 12651606000, 117962323479, 1131797203479 |
+| 25 | 68145, 218505, 813330, 1108030, 3899742, 4026582 | 511318332000, 16078784731200, 73105807975200 |
+| 26 | 88212, 324240, 335860, 1248240, 2078916, 4468940 | 245693635425, 1309635936000, 29908611532800 |
+| 27 | 39564, 374976, 600768, 1214208, 1800356, 7912107 | 43207557120, 54700427520, 2492042031360 |
+| 28 | 46800, 155376, 788560, 1496560, 1971450, 11439935 | 79130548224, 524014920000, 19323329126400 |
+| 29 | 32067, 661500, 870660, 4550875, 27703620, 41773500 | 651727440000, 141539174910000, 1010153801790000 |
+
+Tables 1 to 19 come from the run with three rows up to 300,000. The third run found 18 of them
+again (table 12 lies outside its range) and the ten new tables 20 to 29.
 
 The first is Levinstein's. We could not find the others in the literature we could read, but we
 have no way of being sure they are new.
@@ -160,9 +181,12 @@ The full list of tables is in [`search/results/`](search/results).
 
 **Checks on the program.** On a small range it agrees with an independent, slow enumeration.
 It reproduces the published examples and the counts in Levinstein's note: exactly five tables
-with all rows up to 10,000, and exactly one six-row table with all rows up to 40,000. The two
-long runs were made with two versions of the program, and the tables of the larger run that
-have three rows up to 100,000 are exactly the 856 tables of the smaller run.
+with all rows up to 10,000, and exactly one six-row table with all rows up to 40,000. The
+first two long runs were made with two versions of the program, and the tables of the larger
+of them that have three rows up to 100,000 are exactly the 856 tables of the smaller. The
+third run overlaps the second: 2,321 tables have their smallest row up to 100,000 and three
+rows up to 300,000, and the two runs found exactly the same 2,321. The 60 jobs of the third run
+cover the whole range of the smallest row without a gap, and all of them finished.
 
 ### The special case with a zero difference
 
@@ -175,26 +199,30 @@ would need) does **not** exist with two of the four numbers up to 1,000,000.
 ## Why this does not settle the problem, and what we think is true
 
 * **Near misses.** A table with 5 rows and 3 columns is a solution of the known case `k = 4`,
-  and the search found 2,386 of them. In 135 cases such a table has a fourth column that
-  works for four of its five rows: 24 of the 25 numbers are squares and one is not. These near
-  misses are listed in [`search/results/`](search/results). In no case does the fourth column
-  work for all five rows.
-* **Is that surprising?** The same count can be made for six-row tables. There are 8,300 cases
-  of a five-row table with an extra row that fits two of its three columns, and the 19
-  six-row tables correspond to 342 cases in which it fitted the third as well: the last
-  entry was a square about 4 times in 100. One level further down (three rows up to 10,000
-  and four columns, plus a row that fits three of the columns) the last entry was a square
-  5.5 times in 100. If the last entry of a "4 by 5" near miss were a square about
-  as often, say 3 to 5 times in 100, we should have expected only about 0.2 to 0.3 "4 by 5"
-  tables in the range searched (one such table accounts for 20 to 25 successes in this way of
-  counting). So finding none is not surprising, and a "4 by 5" may well exist not far beyond
-  the range searched. This is a rough count, not a theorem.
+  and the searches found 4,546 of them. In 225 cases (135 in the run up to 300,000, 222 in the
+  third run, most of them in both) such a table has a fourth column that works for four of its
+  five rows: 24 of the 25 numbers are squares and one is not. These near misses are listed in
+  [`search/results/`](search/results). In no case does the fourth column work for all five
+  rows.
+* **Is that surprising?** The same count can be made for six-row tables. In all the tables
+  found there are 16,139 cases of a five-row table with an extra row that fits two of its three
+  columns but not the third, and the 29 six-row tables correspond to 522 cases in which it
+  fitted the third as well: the last entry was a square about 3 times in 100. One level further
+  down (three rows up to 10,000 and four columns, plus a row that fits three of the columns)
+  the last entry was a square 5.5 times in 100. If the last entry of a "4 by 5" near miss were
+  a square about as often, say 3 to 5 times in 100, we should have expected only about 0.3 to
+  0.6 "4 by 5" tables in everything searched so far (one such table accounts for 20 to 25
+  successes in this way of counting). So finding none is still not surprising, and a "4 by 5"
+  may well exist beyond the ranges searched. The count also shows how slowly the chances grow:
+  the third run took more than two and a half times the computing of the second and added 90
+  near misses to its 135, so a search with an even chance of success would probably have to be
+  several times larger again. This is a rough count, not a theorem.
 * The problem itself needs more than that: a sixth row and a fourth column in the same table.
   By the same kind of count this is far rarer, and we do not expect a search of this kind to
   reach it.
 * Almost all the tables found have extra structure. With a column of zeros added, take any
   three columns `x₁, x₂, x₃`: each row gives a point `t = X²` with rational coordinates on the
-  curve `y² = (t + x₁)(t + x₂)(t + x₃)` (an elliptic curve), and in 93% of the 5-row
+  curve `y² = (t + x₁)(t + x₂)(t + x₃)` (an elliptic curve), and in 91% of the 5-row
   tables some three rows give three points on one straight line. The tables look like
   coincidences among small points of such curves, not like members of one family.
 * The common factor differences of three fixed numbers are points with rational coordinates on
@@ -227,9 +255,13 @@ gcc -O2 -fopenmp -o grid_search search/grid_search.c -lm
 ./grid_search 0 10000 10000
 ```
 
+The three arguments are the range of the smallest row and the bound for three rows, so the
+third run is `./grid_search 0 100000 1000000`, split into 60 pieces by `search/chunk.py`.
+
 The long runs were done on GitHub, by the workflow `.github/workflows/erdos885-search.yml` on
-the branch `erdos-885-search` (40 jobs on four-core machines, about 16 hours of computing in
-all for the bound 300,000).
+the branches `erdos-885-search` (40 jobs on four-core machines, about 16 hours of computing in
+all for the bound 300,000) and `erdos-885-search-2` (60 jobs, about 42 hours of computing in
+all for the third run).
 
 ## Earlier work this builds on
 

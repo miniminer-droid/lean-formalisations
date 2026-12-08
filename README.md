@@ -226,6 +226,34 @@ statement exactly as it appears in Google DeepMind's formal-conjectures, where i
 open; I could not find another one. Parts (a) and (c) of Problem 700 are not addressed. The
 folder's [README](Formalisations/Erdos700/README.md) has the idea of the proof, links and credits.
 
+### Erdős Problem 709 (open problem, partial results) — [`Formalisations/Erdos709/`](Formalisations/Erdos709/)
+
+Take `n` different whole numbers, each at least 2, and a stretch of consecutive integers. How
+long must the stretch be, measured in units of the largest of the `n` numbers, to be sure that
+it contains a different multiple for each of them? Call the answer `f(n)`. Erdős and Surányi
+proved in 1959 that `f(n)` lies between a small power of `log n` and a multiple of `√n`, and
+asked for good bounds ([problem 709](https://www.erdosproblems.com/709)).
+
+| Lean name | Statement |
+| --- | --- |
+| `Erdos709.exp_sqrt_log_le` | `exp(√(log n) / 6) ≤ (3/2) · f(n)` for every `n ≥ 1` |
+| `Erdos709.log_rpow_isLittleO_f` | `f(n)` grows faster than every power of `log n`: for every real `C`, `(log n)^C = o(f(n))` |
+| `Erdos709.pow_le_f` | `f(n) ≥ (3/2)^k` whenever `n ≥ 3^(k²+k) / 2^(k²)` |
+| `Erdos709.three_le_f`, `Erdos709.four_le_f`, `Erdos709.five_le_f` | `f(n) ≥ 3` for `n ≥ 6`, `f(n) ≥ 4` for `n ≥ 28`, `f(n) ≥ 5` for `n ≥ 4001` |
+| `Erdos709.le_f_of_lines` | the method: a set of lines with distinct slopes which occupies, over the times `1, …, r`, fewer positions than there are lines gives `f(n) ≥ r + 1` |
+| `Erdos709.ersu_lower`, `Erdos709.van_doorn_lower` | the two known lower bounds, word for word as stated (without proof) in Google DeepMind's formal-conjectures; both follow from the above |
+
+The definitions of the problem are copied from the formal-conjectures statement.
+
+**Scope, stated honestly:** the problem is open and is *not* solved here: the true size of
+`f(n)` is still unknown, and no upper bound is proved. The lower bounds I could find in print or
+online are of the size of `log n`, so this one appears to be new, but I could not read the
+discussion thread for the problem on erdosproblems.com, and "new" means only "not found by me".
+The basic idea (numbers whose multiples come in clusters) is in a March 2026 paper of van Doorn,
+Li and Tang on a sister problem; what is added here is how to use it for long stretches. The
+folder's [README](Formalisations/Erdos709/README.md) explains the idea in plain words, gives an
+example with six numbers that anyone can check, and lists what was and was not verified.
+
 ## Checking it yourself
 
 Install Lean via [elan](https://github.com/leanprover/elan), then run:

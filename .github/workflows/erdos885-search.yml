@@ -1,12 +1,13 @@
 name: Erdős 885 grid search
 
 # A long computer search, run here instead of on a laptop or in a cloud sandbox.
-# The range is split into 40 jobs (see search/chunk.py); GitHub runs up to 20 at a time.
-# It only runs on the branch erdos-885-search, and only when the parameter file
+# The range is split into jobs (see search/chunk.py and search/run.env).  At most 16 run at a
+# time, so that the other checks of this repository are not kept waiting.
+# It only runs on the search branches, and only when the parameter file
 # Formalisations/Erdos885/search/run.env changes (or when started by hand).
 on:
   push:
-    branches: [erdos-885-search]
+    branches: [erdos-885-search, erdos-885-search-2]
     paths:
       - 'Formalisations/Erdos885/search/run.env'
   workflow_dispatch:
@@ -20,8 +21,9 @@ jobs:
     timeout-minutes: 340
     strategy:
       fail-fast: false
+      max-parallel: 16
       matrix:
-        chunk: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39]
+        chunk: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59]
     steps:
       - uses: actions/checkout@v4
       - name: Build
@@ -30,9 +32,10 @@ jobs:
         run: |
           set -eu
           . Formalisations/Erdos885/search/run.env
-          set -- $(python3 Formalisations/Erdos885/search/chunk.py "$XMAX" "$CHUNKS" "${{ matrix.chunk }}")
+          X1MAX=${X1MAX:-$XMAX}
+          set -- $(python3 Formalisations/Erdos885/search/chunk.py "$XMAX" "$CHUNKS" "${{ matrix.chunk }}" "$X1MAX")
           LO=$1; HI=$2
-          echo "chunk ${{ matrix.chunk }} of $CHUNKS: X1 from $LO to $HI, Xmax $XMAX, $(nproc) cores"
+          echo "chunk ${{ matrix.chunk }} of $CHUNKS: X1 from $LO to $HI (of 0 to $X1MAX), Xmax $XMAX, $(nproc) cores"
           START=$(date +%s)
           OMP_NUM_THREADS=$(nproc) ./grid_search "$LO" "$HI" "$XMAX" > result.txt 2> progress.txt
           echo "seconds: $(( $(date +%s) - START ))"

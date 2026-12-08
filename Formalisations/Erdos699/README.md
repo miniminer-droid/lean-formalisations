@@ -27,17 +27,26 @@ Guy's *Unsolved Problems in Number Theory*. Its Lean statement is in
 All of the following are checked by Lean. In the files, `Good n i j` means "some prime `p ≥ i`
 divides both `C(n, i)` and `C(n, j)`" and `StrictGood n i j` means the same with `p > i`.
 
-### Cases of the problem itself ([`SmallCases.lean`](SmallCases.lean))
+### Cases of the problem itself ([`SmallCases.lean`](SmallCases.lean), [`Cubic.lean`](Cubic.lean))
 
 | Lean name | Statement |
 | --- | --- |
 | `Erdos699.erdos_699_of_le_two` | the problem holds for `i ≤ 2` (this is the Erdős–Szekeres theorem) |
-| `Erdos699.erdos_699_three_of_not_four_dvd` | **the problem holds for `i = 3` whenever `n` is not a multiple of 4** |
+| `Erdos699.erdos_699_three_of_lt` | **the problem holds for `i = 3` unless a very large power of two divides `n`.** Precisely: let `2^a` be the largest power of two dividing `n`. If `27 · 8^a < 5 (n - 1)(n - 2)`, the problem holds for `(n, 3, j)` for every `j` |
+| `Erdos699.erdos_699_three_of_not_sixteen_dvd` | in particular, the problem holds for `i = 3` whenever `n` is not a multiple of 16 |
+| `Erdos699.erdos_699_three_of_not_four_dvd` | (a first step towards the two rows above) the problem holds for `i = 3` whenever `n` is not a multiple of 4 |
 | `Erdos699.erdos_699_three_central` | the problem holds for `i = 3` and the middle entry, `n = 2j` |
 | `Erdos699.erdos_699_four_central` | the problem holds for `i = 4` and the middle entry, `n = 2j` |
 | `Erdos699.erdos_699_of_lt_minFac` | the strong form holds whenever every prime factor of `n` is larger than `i` |
 
-So for `i = 3` the only case left open by this folder is: `n` a multiple of 4 and `j < n/2`.
+So for `i = 3` the only case left open by this folder is: `j < n/2`, and `n` divisible by a power
+of two `2^a` with `27 · 8^a ≥ 5 (n - 1)(n - 2)`, which means roughly `2^a > 0.57 · n^(2/3)`.
+Such `n` are rare: there are 371 of them up to one million and 37,875 up to `10^12`
+(about `3.8 · N^(1/3)` of them up to `N`). The powers of two themselves are among them.
+
+Put together with the published exhaustive search below `10^12` (see "earlier work" below; that
+search is not checked in Lean), a counterexample with `i = 3` would have to be a multiple of
+`2^26 = 67,108,864`.
 
 ### What an exception or counterexample must look like ([`Basic.lean`](Basic.lean))
 
@@ -48,6 +57,8 @@ Suppose no prime `p > i` divides both `C(n, i)` and `C(n, j)`. Then:
 | `Erdos699.exists_pow_dvd_sub_of_not_strictGood` | if `p > i` is prime, `r < i` and `p^e` divides `n - r`, then `p^e` divides one of `j, j - 1, …, j - r` |
 | `Erdos699.dvd_of_not_strictGood` | every divisor of `n` built only from primes `> i` divides `j` |
 | `Erdos699.four_mul_pred_le_of_not_strictGood` | for `i ≥ 2`: `4 (n - 1) ≤ S² · S'`, where `S` and `S'` are the parts of `n` and `n - 1` built from primes `≤ i`. In words, `n` and `n - 1` must be made mostly of small primes |
+| `Erdos699.ten_mul_pred_le_of_not_strictGood` (in `Cubic.lean`) | for `i ≥ 3` and `j < n/2`: `10 (n - 1)(n - 2) ≤ S³ · S₁ · S₂`, where `S`, `S₁`, `S₂` are the parts of `n`, `n - 1`, `n - 2` built from primes `≤ i`. So all three of `n`, `n - 1`, `n - 2` must be made mostly of small primes |
+| `Erdos699.five_mul_le_of_not_good_three` (in `Cubic.lean`) | for a counterexample with `i = 3` and `n = 2^a · m`, `m` odd: `5 (n - 1)(n - 2) ≤ 27 · 8^a` |
 | `Erdos699.prime_le_of_central` | if `n = 2j`: the odd numbers `n - 1, n - 3, …` down to `n - i + 1` have no prime factor larger than `i` |
 | `Erdos699.four_mul_pred_le_four_pow` (in `SmallCases.lean`) | for `i = 2`: if `n = 2^a · m` with `m` odd then `4 (n - 1) ≤ 4^a`, so `n` is "almost" a power of two |
 | `Erdos699.strictGood_two_of_not_sixteen_dvd` (in `SmallCases.lean`) | for `i = 2` the strong form holds unless `16` divides `n` |
@@ -55,6 +66,14 @@ Suppose no prime `p > i` divides both `C(n, i)` and `C(n, j)`. Then:
 
 Everything rests on one identity, `Erdos699.sub_dvd_choose_mul_descFactorial`:
 `n - r` divides `C(n, j) · j (j - 1) ⋯ (j - r)`.
+
+The idea behind the `i = 3` theorem, in a few lines. Call a prime *usable* if it is at least 3
+and divides `C(n, 3)`. Let `R` be the part of `n` made of usable primes, so `n = S · R` where `S`
+is a power of two, possibly times 3. In a counterexample `R` divides `j`, so `j = R · u` and
+`n - j = R · v` with `u + v = S`. Every usable prime power dividing `n - 1` must divide `u` or
+`v`, and every one dividing `n - 2` must divide `u`, `v` or `v - u`. So the usable parts of
+`n - 1` and `n - 2` multiply to at most `u · v · (v - u)`, which is never more than `S³ / 10`.
+But those usable parts are almost all of `(n - 1)(n - 2)`. Hence `n²` is at most about `S³`.
 
 ### Exceptions to the strong form at powers of two ([`NearMiss.lean`](NearMiss.lean))
 
@@ -111,12 +130,14 @@ has infinitely many exceptions and no finite list of them can be complete.
 
 ## What was tried and did not work
 
-* **A full proof for `i = 3`.** The lemmas above force `n = 2^a · 3^b · R` with `R` dividing `j`,
-  and they force `n - 1` and `n - 2` to share almost all their prime factors with a few numbers
-  built from `j`. When `4` does not divide `n` this is contradictory, which is the theorem above.
-  When a large power of two divides `n` the constraints can be met "locally" and what remains is
-  an equation mixing powers of 2 and 3 with unknown primes, which I could not resolve. An
-  enumeration of all `n ≤ 3 · 10^7` found no `(n, 3, j)` satisfying even the necessary conditions.
+* **A full proof for `i = 3`.** By `Erdos699.five_mul_le_of_not_good_three` a counterexample
+  needs `n = 2^a · m` with `m` odd and smaller than about `2.4 · 2^(a/2)`. For such `n` (for
+  instance `n = 2^a` itself) the size argument has nothing left to give. What remains is the
+  requirement that some `j` below `n/2` leaves remainder 0, 1 or 2 on division by every large
+  prime power dividing `n - 1` and `n - 2`. Heuristically that essentially never happens, but
+  ruling it out needs control of the prime factors of numbers like `2^a - 1`, and I could not do
+  it. An enumeration of all `n ≤ 3 · 10^7` found no `(n, 3, j)` satisfying even the necessary
+  conditions.
 * **The middle entry `j = n/2` for general `i`.** By `Erdos699.prime_le_of_central` a failure
   needs about `i/2` consecutive odd numbers just below `n` with no prime factor above `i`. Ruling
   that out for all `i` needs results on prime factors of consecutive terms of an arithmetic
@@ -150,7 +171,11 @@ proof of any of them elsewhere. Mathematically, the results for `i ≤ 2` are du
 Szekeres. I did not find the `i = 3` results, the structural lemmas in this form, or the
 exceptions from `2^67` onwards in the sources above, but the arguments are elementary and the
 mechanism behind the exceptions was described by Erdős and Szekeres, so they may well be known to
-specialists. Nobody other than the Lean checker has reviewed this work.
+specialists. One overlap is worth naming: the Erdős–Szekeres identity (the tool behind the lemma
+`n ≤ j²` of Paulee314/erdos699) gives, in two lines, that a counterexample with `i = 3` and `n` a
+multiple of 4 needs `2^a ≥ C(n, 3) / C(j, 3) > 8`, so `16` divides `n`. The bound
+`27 · 8^a ≥ 5 (n - 1)(n - 2)` proved here is a different and, for large `n`, much stronger
+restriction. Nobody other than the Lean checker has reviewed this work.
 
 ## Checking it yourself
 
@@ -164,4 +189,5 @@ python3 search/two_pow_exceptions.py known          # exponents 197 to 1063; no 
 python3 search/two_pow_exceptions.py search 2 180   # needs the cypari2 package
 python3 search/three_pow_plus_one.py 222
 python3 search/brute_force.py 600
+python3 search/cubic_bound_check.py 1500            # numerical test of the inequality behind Cubic.lean
 ```

@@ -33,6 +33,8 @@ This file applies the structure lemmas of `Formalisations.Erdos699.Basic` to sma
   restated in exactly the form of the original problem.
 
 So for `i = 3` the only case of the problem left open by this file is `4 ∣ n` and `j < n / 2`.
+`Formalisations.Erdos699.Cubic` goes further: there a counterexample is shown to need a power of
+two dividing `n` of size about `n ^ (2 / 3)`.
 -/
 
 namespace Erdos699

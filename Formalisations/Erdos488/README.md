@@ -116,10 +116,22 @@ These are hand arguments and are not machine-checked.
   is false (take `g · {primes ≤ 1000}` with distinct shifts mod `g`), so a proof has to use the
   fact that all classes pass through 0.
 
+## What others have done
+
+The problem has a discussion thread on erdosproblems.com with about 31 posts. I could not open
+the site directly and read the thread only through a stored summary, so this account is
+incomplete. According to that summary, people there have proved the conjecture when `2 ∈ A`,
+for the three-element family `A = {2u, 3v, uv}`, and for some further special families (partly
+checked in Lean), have tested tens of thousands of sets by computer without finding a
+counterexample, and regard even weakened versions of the problem as hard. The community
+database at [teorth/erdosproblems](https://github.com/teorth/erdosproblems) lists the problem as
+open ("falsifiable"), last updated 29 March 2026.
+
 ## Caveats
 
-* I did not find the results above on the problem page or in its references, but I have not
-  done a thorough literature search. They may be known. Please treat "new" as "not found by me".
+* I did not see the `(n + 1)` form, the case `n < 4 · min A` or the reduction in what I could
+  read of that thread or on the problem page, but I have not done a thorough literature
+  search. They may be known. Please read "new" as "not found by me".
 * Lean guarantees the proofs. A human should still check that the *statements* say what is
   claimed above; `Erdos488Statement` in `Basic.lean` is a copy of the official statement.
 * Nothing here has been posted to erdosproblems.com, Mathlib, or arXiv.

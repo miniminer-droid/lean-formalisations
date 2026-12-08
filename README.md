@@ -6,6 +6,9 @@ of the [Mathlib](https://github.com/leanprover-community/mathlib4) library.
 Every proof here compiles with no `sorry` (no gaps) and uses only Lean's three standard axioms
 (`propext`, `Classical.choice`, `Quot.sound`).
 
+The repository also holds partial results on open problems. Those sections are marked
+**open problem** and say exactly what is and is not proved.
+
 ## Contents
 
 ### Star of David theorem — [`Formalisations/StarOfDavid.lean`](Formalisations/StarOfDavid.lean)
@@ -150,6 +153,24 @@ engineering and machine learning. This theorem is the standard justification for
 **Scope, stated honestly:** this is the matrix-algebra heart of the theorem. The translation from
 probability ("unbiased" means `C X = 1`; the covariance is `σ² C Cᵀ`) is the standard textbook one
 and is described in the file but not itself formalised.
+
+### Erdős Problem 488 (open problem, partial results) — [`Formalisations/Erdos488/`](Formalisations/Erdos488)
+
+Pick a few whole numbers and mark all of their multiples. Compare the fraction of marked numbers
+up to `n` with the fraction up to a larger `m`. Erdős asked whether, once `n` is at least the
+largest number picked, the second fraction is always less than twice the first.
+See [erdosproblems.com/488](https://www.erdosproblems.com/488).
+
+**Scope, stated honestly:** the problem is open and is *not* solved here. What is proved is a
+special case, a reduction, and an equivalent cleaner form of the conjecture. Details, computer
+experiments and failed approaches are in the [folder's README](Formalisations/Erdos488/README.md).
+
+| Lean name | Statement |
+| --- | --- |
+| `Erdos488.erdos_488_of_lt_four_mul` | the conjecture holds whenever `n < 4 · min A` (official statement plus that one hypothesis) |
+| `Erdos488.erdos_iff_sharp` | the conjecture is equivalent to `f(m) · (n + 1) ≤ 2 · m · f(n)`, where `f(x)` counts marked numbers up to `x` |
+| `Erdos488.sharp_of_sharp_filter` | to prove that inequality, every element `a` of `A` with `n < 4a` can be deleted |
+| `Erdos488.erdos_488_of_lcm` | the conjecture holds when no two elements of `A` share a multiple up to `n` |
 
 ## Checking it yourself
 

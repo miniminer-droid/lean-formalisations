@@ -330,6 +330,17 @@ What this means:
   nothing here rules it out rigorously either. Any full proof of the conjecture has to deal
   with this family.
 
+### Would a larger constant in place of 2 be easier?
+
+Not obviously. Erdős's inequality with some fixed larger constant `C` in place of 2 is also
+open in general; the window results above give 3 only in special cases. For `A` = all integers
+in `(y, 2y]`, the statement `f(m)/m ≤ C · f(n)/n` for all `m > n ≥ 2y` says that the proportion
+of numbers with a divisor in `(y, 2y]` is the same, up to a constant factor, at every scale
+from `2y` upwards. Statements of that kind are the order-of-magnitude half of the
+multiplication table problem, which Ford settled in 2008 after decades of partial results. So
+a proof of the weak form for all sets would have to contain a uniform version of that theorem.
+I do not see an elementary route, and did not find one.
+
 ## What was tried and did not work
 
 These are hand arguments and are not machine-checked.

@@ -1,8 +1,10 @@
 # Erdős Problem 963: partial results
 
 **The problem is open, and this folder does not solve it.** It proves the conjectured inequality
-for every `n ≤ 63` and finds the exact answer for every `n ≤ 49`. Everything is checked by Lean
-with no `sorry` and only Lean's three standard axioms.
+for every `n ≤ 63` and finds the exact answer for every `n ≤ 49`. It also pins down what is
+missing: Lean confirms that the whole conjecture would follow from one statement about odd
+numbers, which nobody has proved (see "What would settle it" below). Everything is checked by
+Lean with no `sorry` and only Lean's three standard axioms.
 
 Problem page: <https://www.erdosproblems.com/963> (marked open; checked 8 December 2026).
 Official Lean statement: `FormalConjectures/ErdosProblems/963.lean` in
@@ -37,6 +39,9 @@ So the question is whether 8 numbers always contain 3 independent ones, 16 alway
 | `Erdos963.min_log_five_le_f` | `Main.lean` | For **every** `n`: `f n ≥ min(⌊log₂ n⌋, 5)`. In particular `f n ≥ 5` for all `n ≥ 28` (`five_le_f`). |
 | `Erdos963.f_eq_zero`, `f_eq_one`, `f_eq_two`, `f_eq_three`, `f_eq_four`, `f_eq_five` | `Upper.lean` | **The exact value of `f n` for every `n ≤ 49`** (table below). |
 | `Erdos963.f_le_six`, `f_eq_five_or_six` | `Upper.lean` | For `50 ≤ n ≤ 63`, `f n` is 5 or 6. |
+| `Erdos963.erdos_963_of_goodOdd` | `Reduction.lean` | **Conditional.** *If* for every `j ≥ 4`, among any `2^j + 1` positive odd integers there are `j + 2` with no relation, *then* the conjecture holds for every `n`. The "if" part is not proved. |
+| `Erdos963.erdos_963_of_le_127_of_goodOdd` | `Reduction.lean` | **Conditional.** *If* among any 19 positive odd integers there are 6 with no relation, *then* the conjecture holds for every `n ≤ 127`. |
+| `Erdos963.erdos_963_of_goodCyc` | `Reduction.lean` | **Conditional.** *If* the "clock statement" of section 6 below holds for every `j ≥ 4`, *then* the conjecture holds for every `n`. The clock statement is not proved either. |
 
 The exact values:
 
@@ -55,6 +60,7 @@ The building blocks, which may be useful to anyone who continues:
 | --- | --- |
 | `Erdos963.Good.step` | The odd/even induction described below. |
 | `Erdos963.good_seven_four` | Among any 7 positive integers there are 4 with no relation. (Best possible: `{1, …, 6}`.) |
+| `Erdos963.goodOdd_five_four` | Among any 5 positive odd integers there are 4 with no relation. (Best possible: `1 + 7 = 3 + 5`.) |
 | `Erdos963.goodOdd_eight_five` | Among any 8 positive odd integers there are 5 with no relation. (Best possible: `{1, 3, …, 13}`.) |
 | `Erdos963.good_fourteen_five` | Among any 14 positive integers there are 5 with no relation. (Best possible: `{1, …, 10, 12, 13, 15}`.) |
 | `Erdos963.exists_dissociated_of_good` | The passage from positive integers to arbitrary real numbers. |
@@ -132,17 +138,144 @@ theorems. A wrong certificate is rejected (tested).
   too large for the search used here.
 * **The exact value of `f(n)` for `50 ≤ n ≤ 63`** (5 or 6). This comes down to whether some set of
   25 positive numbers has no 6 independent ones. The best set found has 24.
-* **A general argument.** The halving idea of step 2 can be pushed through for all `n` if one
-  only wants to exclude *balanced* relations (the same number of terms on both sides): every set
-  of `2^d` integers contains `d + 1` numbers with no balanced relation, because balanced relations
-  survive adding a constant to all numbers. (This remark is not formalised.) The obstacle is the
-  unbalanced relations, such as `1 + 3 + 5 = 9`, where a few large numbers equal many small ones.
-* **A pattern that would settle it.** Write `M(d)` for the largest size of a set of positive
-  integers with no `d + 1` independent numbers, and `Odd(d)` for the same with odd integers only.
-  Proved here: `M(1), …, M(4) = 1, 3, 6, 13`. From examples and searches: `M(5) ≥ 24`, and `Odd(d)`
-  seems to be `M(d − 1) + 1` (it is `2, 4, 7` for `d = 2, 3, 4`, and at least `14` for `d = 5`).
-  If `Odd(d) ≤ M(d − 1) + 1` held in general, step 2 would give `M(d) ≤ 2 M(d − 1) + 1` and with
-  it the conjecture. I found no proof of this.
+* **A general argument.** See the next section.
+
+## What would settle it (a second attempt, December 2026)
+
+After the results above were written I made a focused attempt on the general case. **It did not
+produce a proof.** This section records what came out of it, so that nobody has to repeat it.
+
+Notation: `M(d)` is the largest size of a set of positive integers with no `d + 1` independent
+numbers, and `Odd(d)` is the same for sets of odd integers. The conjecture says `M(d) ≤ 2^d − 1`
+for all `d`. Proved above: `M(1), …, M(4) = 1, 3, 6, 13` and `Odd(1), …, Odd(4) = 1, 2, 4, 7`.
+
+### 1. The missing piece, stated exactly ([`Reduction.lean`](Reduction.lean), Lean-checked)
+
+> **Odd statement.** For every `j`: among any `2^j + 1` positive odd integers there are `j + 2`
+> with no relation.
+
+Lean proves that this statement implies the conjecture for every `n`
+(`Erdos963.erdos_963_of_goodOdd`; the proof is the odd/even induction of step 2, repeated). The
+odd statement is true for `j = 0, 1, 2, 3`, and those cases are proved here (`goodOdd_two_two`,
+`goodOdd_three_three`, `goodOdd_five_four`, `goodOdd_nine_five`). The first open case is `j = 4`:
+
+> Among any 17 positive odd integers, are there always 6 with no relation?
+
+Because 14 numbers already do at the previous level what the conjecture only asks of 16, the
+first case can be weakened: 19 odd integers instead of 17 are enough
+(`erdos_963_of_goodOdd'`), and that case alone would give the conjecture for all `n ≤ 127`
+(`erdos_963_of_le_127_of_goodOdd`).
+
+### 2. The pattern holds one step further, as far as a search can tell
+
+The observed pattern is `Odd(d) = M(d − 1) + 1` (it is `2, 4, 7` for `d = 2, 3, 4`). For `d = 5`
+it predicts `Odd(5) = 14`: among any 15 positive odd integers there are 6 with no relation. That
+is stronger than the 17 or 19 needed above. The program
+[`search/extremal_search.cpp`](search/extremal_search.cpp) went through all sets of 15 odd
+numbers up to 75 and found none without 6 independent numbers. It also found that
+`{1, 3, …, 23, 27, 29}` is the only set of 14 odd numbers up to 45 without them. These searches
+are evidence only. They are not checked in Lean, and they say nothing about larger numbers.
+
+### 3. The pattern need not hold exactly
+
+If `Odd(d) ≤ M(d − 1) + 1 + e(d)` with some error `e(d) ≥ 0`, the odd/even induction gives
+`M(d) + 1 ≤ 2 (M(d − 1) + 1) + e(d)`. Starting from `M(4) + 1 = 14 = (7/8) · 16`, the conjecture
+follows as long as `e(5)/2^5 + e(6)/2^6 + … ≤ 1/8`. For example it would be enough to prove
+`Odd(5) = 14` (a finite statement) and `Odd(d) ≤ M(d − 1) + d − 2` for all `d ≥ 6`. So a proof
+may lose a little at every step. (This remark is not formalised.)
+
+### 4. Where the natural proof works, and where it breaks
+
+The natural idea is: take `m + 1` odd numbers, subtract the smallest from the others and halve.
+That leaves `m` positive integers, among which there are `k` with no relation if `Good m k` holds.
+Then hope that the corresponding `k` odd numbers, together with the smallest, have no relation.
+
+* This works for **balanced** relations, those with equally many terms on both sides, because
+  they survive subtracting a constant from every number. So the step is fine whenever only
+  balanced relations can occur. Two such situations: all the numbers lie within a factor
+  `1 + 2/k` of each other; or all the numbers leave the same remainder when divided by some
+  `Q > k + 1` that has no common factor with that remainder. (Not formalised.)
+* It fails in general. For `{1, 5, 9, 15}` the halved differences are `{2, 4, 7}`, which have no
+  relation, but `1 + 5 + 9 = 15`. The culprits are **unbalanced** relations, where a few large
+  numbers equal many small ones. No single fixed way of choosing the numbers gets around this.
+* A small simplification: if every odd number that leaves remainder 3 when divided by 4 is
+  replaced by its negative, then in every relation the number of plus signs minus the number of
+  minus signs is divisible by 4. In this form `1 + 5 + 9 − 15 = 0` has four plus signs. Unbalanced
+  relations are therefore rigid, and in the small cases they can be dodged by hand (this gives a
+  short proof for 5 odd numbers), but I could not turn that into an argument for all sizes.
+
+### 5. A second route: distinct supports
+
+Let `B` be a largest independent subset of a set `A` of positive integers, with `k` elements.
+Every other number `a` in `A` is a sum of some elements of `B` with signs. Call the set of
+elements used a *support* of `a` (a number can have several).
+
+> **Distinct supports.** For a suitable choice of `B`, the numbers of `A` outside `B` can be given
+> pairwise different supports.
+
+If this is true for every `A`, the conjecture follows at once: a support is a subset of `B` with
+at least two elements, there are `2^k − 1 − k` of those, so `A` has at most `2^k − 1` elements.
+The script [`search/distinct_supports.py`](search/distinct_supports.py) looked for
+counterexamples and found none:
+
+* all 65,399 subsets of `{1, …, 16}` with at least three elements;
+* the extremal sets used in this folder;
+* 6,330 sets built to be awkward: a set `B` together with two numbers whose only support is the
+  same subset of `B` (`B` with 4 elements up to 40, or 5 elements up to 22).
+
+The choice of `B` matters. In about one set in 25 some largest independent subset fails, and
+simple rules such as "take the lexicographically first one" or "take the one with the largest
+sum" fail on examples like `{1, 3, 5, 7, 9, 20}`. A proof would need the right rule for choosing
+`B`, or an exchange argument. I did not find one. I also do not know whether this statement
+appears in the literature.
+
+### 6. A sharper form of the question, on a clock ([`Reduction.lean`](Reduction.lean))
+
+Replace the integers by the hours on a clock with `b` hours (mathematicians say: the residues
+modulo `b`). Hours are added around the clock, and a relation is a signed sum that lands on 0.
+Count an hour `x` and its opposite `b − x` as the same, and leave out the hour 0.
+
+> **Clock statement.** On a clock of any size, among any `2^k` hours there are `k + 1` with no
+> relation.
+
+What I can say about it:
+
+* **It would settle the problem.** Lean proves that the clock statement implies the odd
+  statement of section 1 (`GoodCyc.goodOdd`), hence the conjecture (`erdos_963_of_goodCyc`). The
+  idea: given positive odd integers, use the largest one as the size of the clock. The others are
+  different hours (two of them cannot add up to the largest, because it is odd and their sum is
+  even). Independent hours, together with the largest number, are independent integers.
+* **It cannot be improved, for any `k`.** A clock with `2^(k+1) − 1` hours has `2^k − 1` hours up
+  to sign, and no `k + 1` of them are independent, simply because `2^(k+1)` different sub-totals
+  do not fit on that clock. For the integers there is room to spare (6 instead of 7, 13 instead
+  of 15); on clocks there is none.
+* **It is true in the cases I could check.** For `k = 1` and `k = 2` there is a short proof by
+  hand (not formalised). The program [`search/cyclic_search.cpp`](search/cyclic_search.cpp) found
+  no counterexample for `k = 3` and `k = 4` on any clock with at most 128 hours, nor for `k = 5`
+  on clocks with at most 83 hours. These searches are not checked in Lean.
+* **It explains the awkward sets used above.** In `{1, …, 10, 12, 13, 15}` take the largest
+  number, 15, as the size of the clock. The other numbers are then all the hours of that clock,
+  each written in both of its forms `x` and `15 − x`, except that 11 and 14 are left out. In the
+  same way `{1, …, 21, 24, 25, 27}` is the clock with 27 hours, without 22, 23 and 26.
+* **Clocks are special.** In other finite number systems the same statement is false: among
+  pairs of residues modulo 3 there are 4 elements with no 3 independent ones, and among triples
+  of residues modulo 5 there are 32 elements with no 6 independent ones
+  ([`search/group_examples.py`](search/group_examples.py)). So a proof has to use that there is
+  only one "direction" on a clock.
+* **The two other statements are special to the integers.** On a clock with 20 hours the five odd
+  hours `1, 3, 5, 7, 9` contain no 4 independent ones. So the odd statement does not carry over to
+  clocks, and neither do the distinct supports of section 5 (three independent hours leave two
+  others, and on this clock each of the two needs all three).
+
+The clock statement asks for more than Erdős did, so it may well be false for larger `k` even
+if the conjecture is true. I did not find it in the literature, and I do not know whether it is
+new.
+
+### 7. What was not attempted
+
+A computer proof of the first open case (17 or 19 odd integers, 6 with no relation), which would
+extend the Lean-checked range to `n ≤ 127`. The case analysis is much larger than the ones in this
+folder: there are 42 kinds of relation between 6 odd numbers instead of 10 between 5.
 
 ## Earlier work
 
@@ -171,7 +304,8 @@ as far as I can tell", not as a priority claim.
 | `Trees.lean` | Turns the checked certificates into the two finite facts of step 3. |
 | `Main.lean` | The lower bounds and the main theorem. |
 | `Upper.lean` | The upper bounds and the exact values. |
-| `search/` | The Python scripts that found the trees and wrote the generated files. |
+| `Reduction.lean` | The conditional results: what would be enough for all `n` (the odd statement and the clock statement). |
+| `search/` | The Python scripts that found the trees and wrote the generated files, and the search programs of the second attempt. |
 
 ## Reproducing the generated files
 
@@ -185,3 +319,18 @@ The scripts need Python 3 and the `z3-solver` package. From this folder:
     python3 search/verify_examples.py                             # the example sets, by brute force
 
 Checking `Cert85.lean` takes Lean about two minutes and 3 GB of memory.
+
+The searches of the second attempt (evidence only, nothing in Lean depends on them):
+
+    g++ -O2 -o extremal_search search/extremal_search.cpp
+    ./extremal_search 14 5 45 1                                   # the one extremal set of 14 odd numbers
+    ./extremal_search 15 5 75 1                                   # no set of 15 odd numbers up to 75
+    python3 search/distinct_supports.py exhaustive 16             # about two minutes
+    python3 search/distinct_supports.py adversarial 4 40          # about 13 minutes
+    python3 search/distinct_supports.py adversarial 5 22
+    python3 search/distinct_supports.py examples
+    g++ -O2 -o cyclic_search search/cyclic_search.cpp
+    for b in $(seq 16 128); do ./cyclic_search $b 8 3; done       # clock statement, k = 3
+    for b in $(seq 32 128); do ./cyclic_search $b 16 4; done      # clock statement, k = 4
+    for b in $(seq 64 83); do ./cyclic_search $b 32 5; done       # clock statement, k = 5, slow
+    python3 search/group_examples.py                              # the examples of section 6

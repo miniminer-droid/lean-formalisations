@@ -18,3 +18,4 @@ import Formalisations.Erdos700.Triples
 import Formalisations.Erdos700.Main
 import Formalisations.Erdos963.Main
 import Formalisations.Erdos963.Upper
+import Formalisations.Erdos963.Reduction

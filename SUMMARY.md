@@ -152,9 +152,10 @@ factor differences? Known up to k = 4; open at k = 5.
 
 - **Proved:** the question is the same as one about two sets whose sums are all perfect squares;
   a symmetry that turns the open case into an equivalent one; explicit examples (three numbers
-  sharing six differences, five sharing four) and 19 example tables.
-- **Computer search, not proved:** in the range searched, no four numbers share five
-  differences. A larger search was still running at the time of writing.
+  sharing six differences, five sharing four) and 29 example tables.
+- **Computer search, not proved:** in the ranges searched, no four numbers share five
+  differences. A second, larger search (42 hours of computing) was made in the hope of finding
+  such four numbers; it found none, and 10 more example tables.
 - **Open:** k = 5 and beyond. Partial results only; the examples build on a November 2026 table
   by Salem Levinstein.
 

@@ -226,6 +226,33 @@ statement exactly as it appears in Google DeepMind's formal-conjectures, where i
 open; I could not find another one. Parts (a) and (c) of Problem 700 are not addressed. The
 folder's [README](Formalisations/Erdos700/README.md) has the idea of the proof, links and credits.
 
+### Erdős Problem 530 (open problem, partial results) — [`Formalisations/Erdos530/`](Formalisations/Erdos530/)
+
+This entry is also about an **open problem**, and the problem is **not solved here**. A set of
+numbers is a *Sidon set* if all sums of two of its members are different. Let `ℓ(N)` be the size
+of the Sidon set you are guaranteed to find inside any `N` real numbers. It is known that `ℓ(N)`
+grows like a constant times `√N`; the problem
+([number 530](https://www.erdosproblems.com/530)) asks whether `ℓ(N) ~ √N`, which is what the
+evenly spaced set `{1, …, N}` would give.
+
+| Lean name | Statement |
+| --- | --- |
+| `Erdos530.ell_values` | `ℓ(N) = 1, 2, 2, 3, 3, 3, 4, 4, 4, 4, 4, 5, 5, 5, 5, 5, 5` for `N = 1, …, 17` |
+| `Erdos530.ell_bounds_18_25` | `5 ≤ ℓ(N) ≤ 6` for `18 ≤ N ≤ 25` |
+| `Erdos530.ell_le_intervalSidon`, `Erdos530.ell_eq_intervalSidon` | `ℓ(N)` is at most the size of the largest Sidon set inside `{0, 1, …, N - 1}`, with equality for `N ≤ 17`: there the evenly spaced set is a worst case |
+| `Erdos530.hasSidon_four_iff` | six real numbers contain a Sidon set of four elements if and only if they are not evenly spaced |
+| `Erdos530.hasSidon_five_iff` | eleven real numbers contain a Sidon set of five elements if and only if they are not evenly spaced |
+
+The hardest single fact is that among any 12 real numbers there are always 5 forming a Sidon set.
+It is proved by a case analysis with 1,167 cases, found by a search program and checked inside
+Lean's kernel by a checker which is itself proved correct.
+
+**Scope, stated honestly:** the problem is about large `N` and remains open; seventeen exact values
+do not touch it. I found no earlier source for these small values, but could not read Riddell's
+1969 paper where the question was first asked. The folder's
+[README](Formalisations/Erdos530/README.md) explains the method, the earlier work and what is not
+done.
+
 ## Checking it yourself
 
 Install Lean via [elan](https://github.com/leanprover/elan), then run:

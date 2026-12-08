@@ -1,7 +1,8 @@
 # Lean formalisations
 
-Computer-checked proofs of published theorems, written in [Lean 4](https://lean-lang.org) on top
-of the [Mathlib](https://github.com/leanprover-community/mathlib4) library.
+Computer-checked proofs of published theorems, and partial results on one open problem, written in
+[Lean 4](https://lean-lang.org) on top of the
+[Mathlib](https://github.com/leanprover-community/mathlib4) library.
 
 Every proof here compiles with no `sorry` (no gaps) and uses only Lean's three standard axioms
 (`propext`, `Classical.choice`, `Quot.sound`).
@@ -150,6 +151,30 @@ engineering and machine learning. This theorem is the standard justification for
 **Scope, stated honestly:** this is the matrix-algebra heart of the theorem. The translation from
 probability ("unbiased" means `C X = 1`; the covariance is `σ² C Cᵀ`) is the standard textbook one
 and is described in the file but not itself formalised.
+
+### Erdős Problem 699 (open problem, partial results) — [`Formalisations/Erdos699/`](Formalisations/Erdos699/)
+
+This entry is different from the ones above: it is about an **open problem**, and the problem is
+**not solved here**. Take two entries `C(n, i)` and `C(n, j)` from the left half of the same row
+of Pascal's triangle, with `i < j`. Erdős and Szekeres asked in 1978 whether there is always a
+prime `p ≥ i` dividing both ([problem 699](https://www.erdosproblems.com/699)), and whether one
+can even take `p > i` apart from exceptions (the "strong form").
+
+| Lean name | Statement |
+| --- | --- |
+| `Erdos699.erdos_699_three_of_not_four_dvd` | the problem holds for `i = 3` whenever `n` is not a multiple of 4 |
+| `Erdos699.erdos_699_three_central`, `Erdos699.erdos_699_four_central` | the problem holds for `i = 3` and for `i = 4` when `j = n/2` |
+| `Erdos699.erdos_699_of_le_two` | the problem holds for `i ≤ 2` (the Erdős–Szekeres theorem) |
+| `Erdos699.four_mul_pred_le_of_not_strictGood` | wherever the strong form fails, `n` and `n - 1` are built mostly from primes `≤ i` |
+| `Erdos699.mem_exceptionalSet` | eleven explicit exceptions to the strong form with `n` a power of two, up to `n = 2^727` |
+
+Seven of the eleven exceptions (from `n = 2^67` on) lie beyond the published computer searches I
+could find. They are exceptions to the strong form only, not counterexamples to the problem.
+
+**Scope, stated honestly:** the problem remains open, including for `i = 3` when `n` is a multiple
+of 4. The folder's [README](Formalisations/Erdos699/README.md) lists everything that is proved,
+the computer searches, what was tried without success, and the earlier work of others that this
+builds on.
 
 ## Checking it yourself
 

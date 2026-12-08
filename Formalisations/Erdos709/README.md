@@ -169,6 +169,14 @@ Sources read on 8 December 2026.
 * An AI-written working report at <https://erdosproblemaday.com/report/709> states the lower
   bound `liminf f(n) / log n ≥ 1/e` and the upper bound `f(n) ≤ 7⌈n^(3/7)⌉`, and says that its
   literature search found no other improvement. I have not checked those claims.
+* Two preprints by Yi Yu on Zenodo (30 November and 1 December 2026,
+  [10.5281/zenodo.24699859](https://doi.org/10.5281/zenodo.24699859) and
+  [10.5281/zenodo.24701907](https://doi.org/10.5281/zenodo.24701907); described there as
+  AI-generated and AI-reviewed) give upper bounds of the size of `n^(1/3)` for sets of numbers
+  with special structure. They contain no lower bound.
+* A pull request to `formal-conjectures` (number 8956, opened 1 December 2026) proves the
+  Erdős–Surányi upper bound `f(n) ≪ √n` in Lean. The two lower-bound statements proved here
+  (`ersu_lower`, `van_doorn_lower`) were still without proof in that library when I looked.
 * W. van Doorn, Y. Li and Q. Tang, *Optimal bounds for an Erdős problem on matching integers to
   distinct multiples* ([arXiv:2603.28636](https://arxiv.org/abs/2603.28636), March 2026) solve
   a sister problem (Erdős Problem 650) about stretches of length twice the largest number. Their
@@ -187,8 +195,9 @@ Sources read on 8 December 2026.
 * **The discussion thread for Problem 709 on erdosproblems.com** (three posts at the time of
   writing). The site cannot be reached from the environment this was written in. It is possible
   that this bound, or a better one, is already there.
-* Whether the result appears in a paper or preprint I did not find. I searched arXiv and the
-  web for the problem number and for the obvious keywords.
+* Whether the result appears in a paper or preprint I did not find. I searched arXiv, Zenodo,
+  GitHub and the web for the problem number and for the obvious keywords (twice, the second
+  time after the result was proved).
 
 So "new" here means only: not found by me.
 

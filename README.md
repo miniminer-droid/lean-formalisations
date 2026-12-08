@@ -197,6 +197,26 @@ by a very large power of two (for example when `n` is itself a power of two). Th
 [README](Formalisations/Erdos699/README.md) lists everything that is proved, the computer
 searches, what was tried without success, and the earlier work of others that this builds on.
 
+### Erdős Problem 700, part (b) (machine-checked proof of a known answer) — [`Formalisations/Erdos700/`](Formalisations/Erdos700/)
+
+For a whole number `n`, let `f(n)` be the smallest value of `gcd(n, C(n, k))` over `1 < k ≤ n/2`.
+Erdős and Szekeres asked in 1978 whether there are infinitely many composite `n` with
+`f(n) > √n` ([problem 700](https://www.erdosproblems.com/700), part (b)). The answer is yes.
+
+| Lean name | Statement |
+| --- | --- |
+| `Erdos700.erdos_700_parts_ii` | there are infinitely many composite `n` with `f(n)² > n` |
+| `Erdos700.f_eq` | `f(pqr) = pq` for primes `p < q < r` with `q - p < r - q` and `2 (r - p)² ≤ p` |
+| `Erdos700.exists_triple` | there are such prime triples beyond any bound |
+
+**Scope, stated honestly:** the answer to part (b) was found by other people earlier in 2026, and
+the mathematics is theirs (Patrick White with Claude; Liam Price with GPT; an elementary proof by
+Adam Tresmontant, which this follows). It was worked out again here before those sources were
+found, and no claim to the result is made. What this folder adds is a complete Lean proof of the
+statement exactly as it appears in Google DeepMind's formal-conjectures, where it was still marked
+open; I could not find another one. Parts (a) and (c) of Problem 700 are not addressed. The
+folder's [README](Formalisations/Erdos700/README.md) has the idea of the proof, links and credits.
+
 ## Checking it yourself
 
 Install Lean via [elan](https://github.com/leanprover/elan), then run:

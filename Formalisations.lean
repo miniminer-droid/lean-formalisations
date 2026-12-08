@@ -10,3 +10,6 @@ import Formalisations.Erdos699.Basic
 import Formalisations.Erdos699.SmallCases
 import Formalisations.Erdos699.Cubic
 import Formalisations.Erdos699.NearMiss
+import Formalisations.Erdos700.ThreePrimes
+import Formalisations.Erdos700.Triples
+import Formalisations.Erdos700.Main

@@ -6,3 +6,5 @@ import Formalisations.MaximumPower
 import Formalisations.ParallelAxis
 import Formalisations.GaussMarkov
 import Formalisations.Erdos488.Basic
+import Formalisations.Erdos963.Main
+import Formalisations.Erdos963.Upper

@@ -172,6 +172,27 @@ experiments and failed approaches are in the [folder's README](Formalisations/Er
 | `Erdos488.sharp_of_sharp_filter` | to prove that inequality, every element `a` of `A` with `n < 4a` can be deleted |
 | `Erdos488.erdos_488_of_lcm` | the conjecture holds when no two elements of `A` share a multiple up to `n` |
 
+### Erdős Problem 963 (open problem, partial results) — [`Formalisations/Erdos963/`](Formalisations/Erdos963)
+
+Call a collection of numbers *independent* if no two different sub-collections have the same
+total (`{1, 2, 4}` is, `{1, 2, 3}` is not because `1 + 2 = 3`). Let `f(n)` be the number of
+independent numbers you are guaranteed to find among any `n` different real numbers. Erdős asked
+whether `f(n) ≥ ⌊log₂ n⌋` always: 8 numbers contain 3 independent ones, 16 contain 4, 32 contain
+5, and so on. See [erdosproblems.com/963](https://www.erdosproblems.com/963).
+
+**Scope, stated honestly:** the problem is open and is *not* solved here. What is proved is the
+conjecture for every `n ≤ 63`, and the exact value of `f(n)` for every `n ≤ 49`. The proof method,
+the parts found by computer search (and why they need not be trusted), and what was tried without
+success are in the [folder's README](Formalisations/Erdos963/README.md).
+
+| Lean name | Statement |
+| --- | --- |
+| `Erdos963.erdos_963_of_le_63` | the conjecture `⌊log₂ n⌋ ≤ f(n)` holds for all `n ≤ 63` |
+| `Erdos963.exists_dissociated_of_card_le_63` | the same without `f`: any set of at most 63 real numbers contains `⌊log₂ |A|⌋` independent ones |
+| `Erdos963.min_log_five_le_f` | for every `n`, `f(n) ≥ min(⌊log₂ n⌋, 5)` |
+| `Erdos963.f_eq_zero`, …, `Erdos963.f_eq_five` | exact values: `f(n) = 0, 1, 2, 3, 4, 5` for `n` in `0–1`, `2–3`, `4–7`, `8–13`, `14–27`, `28–49` |
+| `Erdos963.f_eq_five_or_six` | `f(n)` is 5 or 6 for `50 ≤ n ≤ 63` |
+
 ## Checking it yourself
 
 Install Lean via [elan](https://github.com/leanprover/elan), then run:

@@ -197,12 +197,19 @@ So "new" here means only: not found by me.
 * **The problem itself.** The true order of growth of `f(n)` is unknown. The lower bound here is
   smaller than every power of `n`; the known upper bounds are powers of `n`.
 * **No upper bound is proved here**, apart from the trivial `isAdmissible_self`.
-* **A lower bound that is a power of `n` should not be expected from this method.** The Katz–Tao
-  theorems on sums and differences limit how good a line configuration can be, and a line
-  configuration good enough to give a power of `n` would disprove the *arithmetic Kakeya
-  conjecture*, a well-known open problem. (This is a remark on paper, not formalised and not
-  checked by anyone else. In the other direction, if that conjecture were false, the theorem
-  `le_f_of_tensorPow` here would give `f(n) ≥ n^c` for some `c > 0`.)
+* **A lower bound that is a power of `n` should not be expected**, from this method or any
+  other, unless a well-known conjecture is false. The reason, on paper (not formalised and not
+  checked by anyone else): if some numbers have no distinct multiples in a stretch, Hall's
+  marriage theorem gives a subfamily with fewer multiples in the stretch than members. Inside
+  any piece of the stretch of length `r` times the largest number, each member has `r`
+  consecutive multiples, and the pairs (first multiple, the number itself) form a line
+  configuration with `r` snapshots and distinct slopes. So every limit on line configurations
+  (how many lines for a given number of positions) is an upper bound for `f`. The theorems of
+  Katz and Tao on sums and differences are such limits, and give bounds like the `n^(3/7)`
+  quoted above. Their *arithmetic Kakeya conjecture* says that with many snapshots the number
+  of lines is at most (number of positions)^(1 + ε); if it is true, `f(n)` grows more slowly
+  than every power of `n`. So the growth of `f` is governed by how good line configurations can
+  be, and that is a hard open question.
 * **Small values.** No upper bound for a small case is formalised here. That `f(n) ≥ 3` starts
   exactly at `n = 6` agrees with the theorem of van Doorn, Li and Tang (five numbers can always
   be matched in a stretch twice the largest); I have only checked `f(5) ≤ 2` by hand. The

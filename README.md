@@ -226,6 +226,32 @@ statement exactly as it appears in Google DeepMind's formal-conjectures, where i
 open; I could not find another one. Parts (a) and (c) of Problem 700 are not addressed. The
 folder's [README](Formalisations/Erdos700/README.md) has the idea of the proof, links and credits.
 
+### Erdős Problem 963 (open problem, partial results) — [`Formalisations/Erdos963/`](Formalisations/Erdos963)
+
+Call a collection of numbers *independent* if no two different sub-collections have the same
+total (`{1, 2, 4}` is, `{1, 2, 3}` is not because `1 + 2 = 3`). Let `f(n)` be the number of
+independent numbers you are guaranteed to find among any `n` different real numbers. Erdős asked
+whether `f(n) ≥ ⌊log₂ n⌋` always: 8 numbers contain 3 independent ones, 16 contain 4, 32 contain
+5, and so on. See [erdosproblems.com/963](https://www.erdosproblems.com/963).
+
+**Scope, stated honestly:** the problem is open and is *not* solved here. What is proved is the
+conjecture for every `n ≤ 63`, and the exact value of `f(n)` for every `n ≤ 49`. A second attempt
+at the general case did not find a proof either; it pins down what is missing as a statement
+about odd numbers, and as a sharper statement about residues (the last two rows of the table,
+both conditional theorems). The proof method, the parts found by computer search (and why they
+need not be trusted), and what was tried without success are in the
+[folder's README](Formalisations/Erdos963/README.md).
+
+| Lean name | Statement |
+| --- | --- |
+| `Erdos963.erdos_963_of_le_63` | the conjecture `⌊log₂ n⌋ ≤ f(n)` holds for all `n ≤ 63` |
+| `Erdos963.exists_dissociated_of_card_le_63` | the same without `f`: any set of at most 63 real numbers contains `⌊log₂ |A|⌋` independent ones |
+| `Erdos963.min_log_five_le_f` | for every `n`, `f(n) ≥ min(⌊log₂ n⌋, 5)` |
+| `Erdos963.f_eq_zero`, …, `Erdos963.f_eq_five` | exact values: `f(n) = 0, 1, 2, 3, 4, 5` for `n` in `0–1`, `2–3`, `4–7`, `8–13`, `14–27`, `28–49` |
+| `Erdos963.f_eq_five_or_six` | `f(n)` is 5 or 6 for `50 ≤ n ≤ 63` |
+| `Erdos963.erdos_963_of_goodOdd` | **conditional:** *if* for every `j ≥ 4`, among any `2^j + 1` positive odd integers there are `j + 2` with no relation, *then* the conjecture holds for every `n` (the "if" part is not proved) |
+| `Erdos963.erdos_963_of_goodCyc` | **conditional:** *if* for every `j ≥ 4` and every modulus, among any `2^j` residues (nonzero, no two equal or opposite) there are `j + 1` with no relation, *then* the conjecture holds for every `n` (the "if" part is not proved; no counterexample for moduli up to 128 when `j ≤ 4`) |
+
 ### Erdős Problem 709 (open problem, partial results) — [`Formalisations/Erdos709/`](Formalisations/Erdos709/)
 
 Take `n` different whole numbers, each at least 2, and a stretch of consecutive integers. How

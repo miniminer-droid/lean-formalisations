@@ -16,6 +16,9 @@ import Formalisations.Erdos699.NearMiss
 import Formalisations.Erdos700.ThreePrimes
 import Formalisations.Erdos700.Triples
 import Formalisations.Erdos700.Main
+import Formalisations.Erdos963.Main
+import Formalisations.Erdos963.Upper
+import Formalisations.Erdos963.Reduction
 import Formalisations.Erdos709.Basic
 import Formalisations.Erdos709.Tensor
 import Formalisations.Erdos709.Small

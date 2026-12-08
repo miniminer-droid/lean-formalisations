@@ -115,8 +115,80 @@ theorem table4 : ∀ N ∈ ({670142375, 9814718375, 35568830375} : Finset ℕ),
   · exact mem_factorDifferenceSet_iff.mpr ⟨548640, by norm_num⟩
   · exact mem_factorDifferenceSet_iff.mpr ⟨663480, by norm_num⟩
 
-/-- Table 5: rows `X = 14616, 39384, 89784, 228375, 391384, 611784`, columns `b = 5127058944, 15920452944, 137145556944`. -/
-theorem table5 : ∀ N ∈ ({5127058944, 15920452944, 137145556944} : Finset ℕ),
+/-- Table 5: rows `X = 3264, 68736, 122739, 135264, 223840, 493239`, columns `b = 1992803904, 29559587904, 91834709904`. -/
+theorem table5 : ∀ N ∈ ({1992803904, 29559587904, 91834709904} : Finset ℕ),
+    ∀ d ∈ ({6528, 137472, 245478, 270528, 447680, 986478} : Finset ℕ), d ∈ factorDifferenceSet N := by
+  simp only [Finset.mem_insert, Finset.mem_singleton]
+  rintro N (rfl | rfl | rfl) d (rfl | rfl | rfl | rfl | rfl | rfl)
+  · exact mem_factorDifferenceSet_iff.mpr ⟨89520, by norm_num⟩
+  · exact mem_factorDifferenceSet_iff.mpr ⟨163920, by norm_num⟩
+  · exact mem_factorDifferenceSet_iff.mpr ⟨261210, by norm_num⟩
+  · exact mem_factorDifferenceSet_iff.mpr ⟨284880, by norm_num⟩
+  · exact mem_factorDifferenceSet_iff.mpr ⟨456496, by norm_num⟩
+  · exact mem_factorDifferenceSet_iff.mpr ⟨990510, by norm_num⟩
+  · exact mem_factorDifferenceSet_iff.mpr ⟨343920, by norm_num⟩
+  · exact mem_factorDifferenceSet_iff.mpr ⟨370320, by norm_num⟩
+  · exact mem_factorDifferenceSet_iff.mpr ⟨422490, by norm_num⟩
+  · exact mem_factorDifferenceSet_iff.mpr ⟨437520, by norm_num⟩
+  · exact mem_factorDifferenceSet_iff.mpr ⟨564496, by norm_num⟩
+  · exact mem_factorDifferenceSet_iff.mpr ⟨1044690, by norm_num⟩
+  · exact mem_factorDifferenceSet_iff.mpr ⟨606120, by norm_num⟩
+  · exact mem_factorDifferenceSet_iff.mpr ⟨621480, by norm_num⟩
+  · exact mem_factorDifferenceSet_iff.mpr ⟨653910, by norm_num⟩
+  · exact mem_factorDifferenceSet_iff.mpr ⟨663720, by norm_num⟩
+  · exact mem_factorDifferenceSet_iff.mpr ⟨753496, by norm_num⟩
+  · exact mem_factorDifferenceSet_iff.mpr ⟨1157790, by norm_num⟩
+
+/-- Table 6: rows `X = 6765, 58355, 168685, 225555, 233547, 494835`, columns `b = 3836023191, 6379860375, 295716180375`. -/
+theorem table6 : ∀ N ∈ ({3836023191, 6379860375, 295716180375} : Finset ℕ),
+    ∀ d ∈ ({13530, 116710, 337370, 451110, 467094, 989670} : Finset ℕ), d ∈ factorDifferenceSet N := by
+  simp only [Finset.mem_insert, Finset.mem_singleton]
+  rintro N (rfl | rfl | rfl) d (rfl | rfl | rfl | rfl | rfl | rfl)
+  · exact mem_factorDifferenceSet_iff.mpr ⟨124608, by norm_num⟩
+  · exact mem_factorDifferenceSet_iff.mpr ⟨170192, by norm_num⟩
+  · exact mem_factorDifferenceSet_iff.mpr ⟨359392, by norm_num⟩
+  · exact mem_factorDifferenceSet_iff.mpr ⟨467808, by norm_num⟩
+  · exact mem_factorDifferenceSet_iff.mpr ⟨483240, by norm_num⟩
+  · exact mem_factorDifferenceSet_iff.mpr ⟨997392, by norm_num⟩
+  · exact mem_factorDifferenceSet_iff.mpr ⟨160320, by norm_num⟩
+  · exact mem_factorDifferenceSet_iff.mpr ⟨197840, by norm_num⟩
+  · exact mem_factorDifferenceSet_iff.mpr ⟨373280, by norm_num⟩
+  · exact mem_factorDifferenceSet_iff.mpr ⟨478560, by norm_num⟩
+  · exact mem_factorDifferenceSet_iff.mpr ⟨493656, by norm_num⟩
+  · exact mem_factorDifferenceSet_iff.mpr ⟨1002480, by norm_num⟩
+  · exact mem_factorDifferenceSet_iff.mpr ⟨1087680, by norm_num⟩
+  · exact mem_factorDifferenceSet_iff.mpr ⟨1093840, by norm_num⟩
+  · exact mem_factorDifferenceSet_iff.mpr ⟨1138720, by norm_num⟩
+  · exact mem_factorDifferenceSet_iff.mpr ⟨1177440, by norm_num⟩
+  · exact mem_factorDifferenceSet_iff.mpr ⟨1183656, by norm_num⟩
+  · exact mem_factorDifferenceSet_iff.mpr ⟨1470480, by norm_num⟩
+
+/-- Table 7: rows `X = 47898, 60390, 113498, 197190, 381402, 508410`, columns `b = 3642792300, 18579385125, 36981093996`. -/
+theorem table7 : ∀ N ∈ ({3642792300, 18579385125, 36981093996} : Finset ℕ),
+    ∀ d ∈ ({95796, 120780, 226996, 394380, 762804, 1016820} : Finset ℕ), d ∈ factorDifferenceSet N := by
+  simp only [Finset.mem_insert, Finset.mem_singleton]
+  rintro N (rfl | rfl | rfl) d (rfl | rfl | rfl | rfl | rfl | rfl)
+  · exact mem_factorDifferenceSet_iff.mpr ⟨154104, by norm_num⟩
+  · exact mem_factorDifferenceSet_iff.mpr ⟨170760, by norm_num⟩
+  · exact mem_factorDifferenceSet_iff.mpr ⟨257096, by norm_num⟩
+  · exact mem_factorDifferenceSet_iff.mpr ⟨412440, by norm_num⟩
+  · exact mem_factorDifferenceSet_iff.mpr ⟨772296, by norm_num⟩
+  · exact mem_factorDifferenceSet_iff.mpr ⟨1023960, by norm_num⟩
+  · exact mem_factorDifferenceSet_iff.mpr ⟨288954, by norm_num⟩
+  · exact mem_factorDifferenceSet_iff.mpr ⟨298170, by norm_num⟩
+  · exact mem_factorDifferenceSet_iff.mpr ⟨354746, by norm_num⟩
+  · exact mem_factorDifferenceSet_iff.mpr ⟨479430, by norm_num⟩
+  · exact mem_factorDifferenceSet_iff.mpr ⟨810054, by norm_num⟩
+  · exact mem_factorDifferenceSet_iff.mpr ⟨1052730, by norm_num⟩
+  · exact mem_factorDifferenceSet_iff.mpr ⟨396360, by norm_num⟩
+  · exact mem_factorDifferenceSet_iff.mpr ⟨403128, by norm_num⟩
+  · exact mem_factorDifferenceSet_iff.mpr ⟨446600, by norm_num⟩
+  · exact mem_factorDifferenceSet_iff.mpr ⟨550872, by norm_num⟩
+  · exact mem_factorDifferenceSet_iff.mpr ⟨854280, by norm_num⟩
+  · exact mem_factorDifferenceSet_iff.mpr ⟨1087128, by norm_num⟩
+
+/-- Table 8: rows `X = 14616, 39384, 89784, 228375, 391384, 611784`, columns `b = 5127058944, 15920452944, 137145556944`. -/
+theorem table8 : ∀ N ∈ ({5127058944, 15920452944, 137145556944} : Finset ℕ),
     ∀ d ∈ ({29232, 78768, 179568, 456750, 782768, 1223568} : Finset ℕ), d ∈ factorDifferenceSet N := by
   simp only [Finset.mem_insert, Finset.mem_singleton]
   rintro N (rfl | rfl | rfl) d (rfl | rfl | rfl | rfl | rfl | rfl)
@@ -139,8 +211,152 @@ theorem table5 : ∀ N ∈ ({5127058944, 15920452944, 137145556944} : Finset ℕ
   · exact mem_factorDifferenceSet_iff.mpr ⟨1077640, by norm_num⟩
   · exact mem_factorDifferenceSet_iff.mpr ⟨1430280, by norm_num⟩
 
-/-- Table 6: rows `X = 1899, 17613, 59373, 69837, 80109, 1279251`, columns `b = 1773522135, 19844695255, 223729177815`. -/
-theorem table6 : ∀ N ∈ ({1773522135, 19844695255, 223729177815} : Finset ℕ),
+/-- Table 9: rows `X = 78579, 130308, 179940, 212790, 326790, 625410`, columns `b = 12709872000, 371532688000, 718998508800`. -/
+theorem table9 : ∀ N ∈ ({12709872000, 371532688000, 718998508800} : Finset ℕ),
+    ∀ d ∈ ({157158, 260616, 359880, 425580, 653580, 1250820} : Finset ℕ), d ∈ factorDifferenceSet N := by
+  simp only [Finset.mem_insert, Finset.mem_singleton]
+  rintro N (rfl | rfl | rfl) d (rfl | rfl | rfl | rfl | rfl | rfl)
+  · exact mem_factorDifferenceSet_iff.mpr ⟨274842, by norm_num⟩
+  · exact mem_factorDifferenceSet_iff.mpr ⟨344616, by norm_num⟩
+  · exact mem_factorDifferenceSet_iff.mpr ⟨424680, by norm_num⟩
+  · exact mem_factorDifferenceSet_iff.mpr ⟨481620, by norm_num⟩
+  · exact mem_factorDifferenceSet_iff.mpr ⟨691380, by norm_num⟩
+  · exact mem_factorDifferenceSet_iff.mpr ⟨1270980, by norm_num⟩
+  · exact mem_factorDifferenceSet_iff.mpr ⟨1229158, by norm_num⟩
+  · exact mem_factorDifferenceSet_iff.mpr ⟨1246616, by norm_num⟩
+  · exact mem_factorDifferenceSet_iff.mpr ⟨1271080, by norm_num⟩
+  · exact mem_factorDifferenceSet_iff.mpr ⟨1291220, by norm_num⟩
+  · exact mem_factorDifferenceSet_iff.mpr ⟨1383220, by norm_num⟩
+  · exact mem_factorDifferenceSet_iff.mpr ⟨1746620, by norm_num⟩
+  · exact mem_factorDifferenceSet_iff.mpr ⟨1703142, by norm_num⟩
+  · exact mem_factorDifferenceSet_iff.mpr ⟨1715784, by norm_num⟩
+  · exact mem_factorDifferenceSet_iff.mpr ⟨1733640, by norm_num⟩
+  · exact mem_factorDifferenceSet_iff.mpr ⟨1748460, by norm_num⟩
+  · exact mem_factorDifferenceSet_iff.mpr ⟨1817460, by norm_num⟩
+  · exact mem_factorDifferenceSet_iff.mpr ⟨2107260, by norm_num⟩
+
+/-- Table 10: rows `X = 63360, 107205, 243180, 296604, 448896, 658560`, columns `b = 5772259584, 51606016000, 390530294784`. -/
+theorem table10 : ∀ N ∈ ({5772259584, 51606016000, 390530294784} : Finset ℕ),
+    ∀ d ∈ ({126720, 214410, 486360, 593208, 897792, 1317120} : Finset ℕ), d ∈ factorDifferenceSet N := by
+  simp only [Finset.mem_insert, Finset.mem_singleton]
+  rintro N (rfl | rfl | rfl) d (rfl | rfl | rfl | rfl | rfl | rfl)
+  · exact mem_factorDifferenceSet_iff.mpr ⟨197856, by norm_num⟩
+  · exact mem_factorDifferenceSet_iff.mpr ⟨262794, by norm_num⟩
+  · exact mem_factorDifferenceSet_iff.mpr ⟨509544, by norm_num⟩
+  · exact mem_factorDifferenceSet_iff.mpr ⟨612360, by norm_num⟩
+  · exact mem_factorDifferenceSet_iff.mpr ⟨910560, by norm_num⟩
+  · exact mem_factorDifferenceSet_iff.mpr ⟨1325856, by norm_num⟩
+  · exact mem_factorDifferenceSet_iff.mpr ⟨471680, by norm_num⟩
+  · exact mem_factorDifferenceSet_iff.mpr ⟨502390, by norm_num⟩
+  · exact mem_factorDifferenceSet_iff.mpr ⟨665560, by norm_num⟩
+  · exact mem_factorDifferenceSet_iff.mpr ⟨747208, by norm_num⟩
+  · exact mem_factorDifferenceSet_iff.mpr ⟨1006208, by norm_num⟩
+  · exact mem_factorDifferenceSet_iff.mpr ⟨1393280, by norm_num⟩
+  · exact mem_factorDifferenceSet_iff.mpr ⟨1256256, by norm_num⟩
+  · exact mem_factorDifferenceSet_iff.mpr ⟨1268106, by norm_num⟩
+  · exact mem_factorDifferenceSet_iff.mpr ⟨1341144, by norm_num⟩
+  · exact mem_factorDifferenceSet_iff.mpr ⟨1383480, by norm_num⟩
+  · exact mem_factorDifferenceSet_iff.mpr ⟨1538880, by norm_num⟩
+  · exact mem_factorDifferenceSet_iff.mpr ⟨1815744, by norm_num⟩
+
+/-- Table 11: rows `X = 35468, 91360, 119160, 176040, 450740, 794592`, columns `b = 1178134425, 58506624000, 581723136000`. -/
+theorem table11 : ∀ N ∈ ({1178134425, 58506624000, 581723136000} : Finset ℕ),
+    ∀ d ∈ ({70936, 182720, 238320, 352080, 901480, 1589184} : Finset ℕ), d ∈ factorDifferenceSet N := by
+  simp only [Finset.mem_insert, Finset.mem_singleton]
+  rintro N (rfl | rfl | rfl) d (rfl | rfl | rfl | rfl | rfl | rfl)
+  · exact mem_factorDifferenceSet_iff.mpr ⟨98714, by norm_num⟩
+  · exact mem_factorDifferenceSet_iff.mpr ⟨195190, by norm_num⟩
+  · exact mem_factorDifferenceSet_iff.mpr ⟨248010, by norm_num⟩
+  · exact mem_factorDifferenceSet_iff.mpr ⟨358710, by norm_num⟩
+  · exact mem_factorDifferenceSet_iff.mpr ⟨904090, by norm_num⟩
+  · exact mem_factorDifferenceSet_iff.mpr ⟨1590666, by norm_num⟩
+  · exact mem_factorDifferenceSet_iff.mpr ⟨488936, by norm_num⟩
+  · exact mem_factorDifferenceSet_iff.mpr ⟨517120, by norm_num⟩
+  · exact mem_factorDifferenceSet_iff.mpr ⟨539280, by norm_num⟩
+  · exact mem_factorDifferenceSet_iff.mpr ⟨598320, by norm_num⟩
+  · exact mem_factorDifferenceSet_iff.mpr ⟨1023080, by norm_num⟩
+  · exact mem_factorDifferenceSet_iff.mpr ⟨1661184, by norm_num⟩
+  · exact mem_factorDifferenceSet_iff.mpr ⟨1527064, by norm_num⟩
+  · exact mem_factorDifferenceSet_iff.mpr ⟨1536320, by norm_num⟩
+  · exact mem_factorDifferenceSet_iff.mpr ⟨1543920, by norm_num⟩
+  · exact mem_factorDifferenceSet_iff.mpr ⟨1565520, by norm_num⟩
+  · exact mem_factorDifferenceSet_iff.mpr ⟨1771880, by norm_num⟩
+  · exact mem_factorDifferenceSet_iff.mpr ⟨2202816, by norm_num⟩
+
+/-- Table 12: rows `X = 151326, 189630, 273870, 299670, 474453, 817530`, columns `b = 15193332000, 177290467200, 476138135200`. -/
+theorem table12 : ∀ N ∈ ({15193332000, 177290467200, 476138135200} : Finset ℕ),
+    ∀ d ∈ ({302652, 379260, 547740, 599340, 948906, 1635060} : Finset ℕ), d ∈ factorDifferenceSet N := by
+  simp only [Finset.mem_insert, Finset.mem_singleton]
+  rintro N (rfl | rfl | rfl) d (rfl | rfl | rfl | rfl | rfl | rfl)
+  · exact mem_factorDifferenceSet_iff.mpr ⟨390348, by norm_num⟩
+  · exact mem_factorDifferenceSet_iff.mpr ⟨452340, by norm_num⟩
+  · exact mem_factorDifferenceSet_iff.mpr ⟨600660, by norm_num⟩
+  · exact mem_factorDifferenceSet_iff.mpr ⟨648060, by norm_num⟩
+  · exact mem_factorDifferenceSet_iff.mpr ⟨980406, by norm_num⟩
+  · exact mem_factorDifferenceSet_iff.mpr ⟨1653540, by norm_num⟩
+  · exact mem_factorDifferenceSet_iff.mpr ⟨894852, by norm_num⟩
+  · exact mem_factorDifferenceSet_iff.mpr ⟨923580, by norm_num⟩
+  · exact mem_factorDifferenceSet_iff.mpr ⟨1004580, by norm_num⟩
+  · exact mem_factorDifferenceSet_iff.mpr ⟨1033620, by norm_num⟩
+  · exact mem_factorDifferenceSet_iff.mpr ⟨1268694, by norm_num⟩
+  · exact mem_factorDifferenceSet_iff.mpr ⟨1839180, by norm_num⟩
+  · exact mem_factorDifferenceSet_iff.mpr ⟨1412852, by norm_num⟩
+  · exact mem_factorDifferenceSet_iff.mpr ⟨1431220, by norm_num⟩
+  · exact mem_factorDifferenceSet_iff.mpr ⟨1484780, by norm_num⟩
+  · exact mem_factorDifferenceSet_iff.mpr ⟨1504580, by norm_num⟩
+  · exact mem_factorDifferenceSet_iff.mpr ⟨1674806, by norm_num⟩
+  · exact mem_factorDifferenceSet_iff.mpr ⟨2139620, by norm_num⟩
+
+/-- Table 13: rows `X = 86240, 116585, 283338, 436590, 548640, 949536`, columns `b = 11430432000, 63616896000, 341749108800`. -/
+theorem table13 : ∀ N ∈ ({11430432000, 63616896000, 341749108800} : Finset ℕ),
+    ∀ d ∈ ({172480, 233170, 566676, 873180, 1097280, 1899072} : Finset ℕ), d ∈ factorDifferenceSet N := by
+  simp only [Finset.mem_insert, Finset.mem_singleton]
+  rintro N (rfl | rfl | rfl) d (rfl | rfl | rfl | rfl | rfl | rfl)
+  · exact mem_factorDifferenceSet_iff.mpr ⟨274720, by norm_num⟩
+  · exact mem_factorDifferenceSet_iff.mpr ⟨316370, by norm_num⟩
+  · exact mem_factorDifferenceSet_iff.mpr ⟨605676, by norm_num⟩
+  · exact mem_factorDifferenceSet_iff.mpr ⟨898980, by norm_num⟩
+  · exact mem_factorDifferenceSet_iff.mpr ⟨1117920, by norm_num⟩
+  · exact mem_factorDifferenceSet_iff.mpr ⟨1911072, by norm_num⟩
+  · exact mem_factorDifferenceSet_iff.mpr ⟨533120, by norm_num⟩
+  · exact mem_factorDifferenceSet_iff.mpr ⟨555730, by norm_num⟩
+  · exact mem_factorDifferenceSet_iff.mpr ⟨758676, by norm_num⟩
+  · exact mem_factorDifferenceSet_iff.mpr ⟨1008420, by norm_num⟩
+  · exact mem_factorDifferenceSet_iff.mpr ⟨1207680, by norm_num⟩
+  · exact mem_factorDifferenceSet_iff.mpr ⟨1964928, by norm_num⟩
+  · exact mem_factorDifferenceSet_iff.mpr ⟨1181840, by norm_num⟩
+  · exact mem_factorDifferenceSet_iff.mpr ⟨1192210, by norm_num⟩
+  · exact mem_factorDifferenceSet_iff.mpr ⟨1299276, by norm_num⟩
+  · exact mem_factorDifferenceSet_iff.mpr ⟨1459260, by norm_num⟩
+  · exact mem_factorDifferenceSet_iff.mpr ⟨1603440, by norm_num⟩
+  · exact mem_factorDifferenceSet_iff.mpr ⟨2230128, by norm_num⟩
+
+/-- Table 14: rows `X = 15400, 231000, 299145, 548520, 835395, 951384`, columns `b = 153536619600, 264329049600, 873314769600`. -/
+theorem table14 : ∀ N ∈ ({153536619600, 264329049600, 873314769600} : Finset ℕ),
+    ∀ d ∈ ({30800, 462000, 598290, 1097040, 1670790, 1902768} : Finset ℕ), d ∈ factorDifferenceSet N := by
+  simp only [Finset.mem_insert, Finset.mem_singleton]
+  rintro N (rfl | rfl | rfl) d (rfl | rfl | rfl | rfl | rfl | rfl)
+  · exact mem_factorDifferenceSet_iff.mpr ⟨784280, by norm_num⟩
+  · exact mem_factorDifferenceSet_iff.mpr ⟨909720, by norm_num⟩
+  · exact mem_factorDifferenceSet_iff.mpr ⟨985950, by norm_num⟩
+  · exact mem_factorDifferenceSet_iff.mpr ⟨1348200, by norm_num⟩
+  · exact mem_factorDifferenceSet_iff.mpr ⟨1845450, by norm_num⟩
+  · exact mem_factorDifferenceSet_iff.mpr ⟨2057832, by norm_num⟩
+  · exact mem_factorDifferenceSet_iff.mpr ⟨1028720, by norm_num⟩
+  · exact mem_factorDifferenceSet_iff.mpr ⟨1127280, by norm_num⟩
+  · exact mem_factorDifferenceSet_iff.mpr ⟨1189650, by norm_num⟩
+  · exact mem_factorDifferenceSet_iff.mpr ⟨1503600, by norm_num⟩
+  · exact mem_factorDifferenceSet_iff.mpr ⟨1961850, by norm_num⟩
+  · exact mem_factorDifferenceSet_iff.mpr ⟨2162832, by norm_num⟩
+  · exact mem_factorDifferenceSet_iff.mpr ⟨1869280, by norm_num⟩
+  · exact mem_factorDifferenceSet_iff.mpr ⟨1925280, by norm_num⟩
+  · exact mem_factorDifferenceSet_iff.mpr ⟨1962450, by norm_num⟩
+  · exact mem_factorDifferenceSet_iff.mpr ⟨2167200, by norm_num⟩
+  · exact mem_factorDifferenceSet_iff.mpr ⟨2506950, by norm_num⟩
+  · exact mem_factorDifferenceSet_iff.mpr ⟨2667168, by norm_num⟩
+
+/-- Table 15: rows `X = 1899, 17613, 59373, 69837, 80109, 1279251`, columns `b = 1773522135, 19844695255, 223729177815`. -/
+theorem table15 : ∀ N ∈ ({1773522135, 19844695255, 223729177815} : Finset ℕ),
     ∀ d ∈ ({3798, 35226, 118746, 139674, 160218, 2558502} : Finset ℕ), d ∈ factorDifferenceSet N := by
   simp only [Finset.mem_insert, Finset.mem_singleton]
   rintro N (rfl | rfl | rfl) d (rfl | rfl | rfl | rfl | rfl | rfl)
@@ -162,5 +378,101 @@ theorem table6 : ∀ N ∈ ({1773522135, 19844695255, 223729177815} : Finset ℕ
   · exact mem_factorDifferenceSet_iff.mpr ⟨956256, by norm_num⟩
   · exact mem_factorDifferenceSet_iff.mpr ⟨959472, by norm_num⟩
   · exact mem_factorDifferenceSet_iff.mpr ⟨2727792, by norm_num⟩
+
+/-- Table 16: rows `X = 26112, 160480, 261120, 294240, 606135, 1966560`, columns `b = 51521273856, 164063232000, 664175754000`. -/
+theorem table16 : ∀ N ∈ ({51521273856, 164063232000, 664175754000} : Finset ℕ),
+    ∀ d ∈ ({52224, 320960, 522240, 588480, 1212270, 3933120} : Finset ℕ), d ∈ factorDifferenceSet N := by
+  simp only [Finset.mem_insert, Finset.mem_singleton]
+  rintro N (rfl | rfl | rfl) d (rfl | rfl | rfl | rfl | rfl | rfl)
+  · exact mem_factorDifferenceSet_iff.mpr ⟨456960, by norm_num⟩
+  · exact mem_factorDifferenceSet_iff.mpr ⟨555968, by norm_num⟩
+  · exact mem_factorDifferenceSet_iff.mpr ⟨691968, by norm_num⟩
+  · exact mem_factorDifferenceSet_iff.mpr ⟨743232, by norm_num⟩
+  · exact mem_factorDifferenceSet_iff.mpr ⟨1294482, by norm_num⟩
+  · exact mem_factorDifferenceSet_iff.mpr ⟨3959232, by norm_num⟩
+  · exact mem_factorDifferenceSet_iff.mpr ⟨811776, by norm_num⟩
+  · exact mem_factorDifferenceSet_iff.mpr ⟨871360, by norm_num⟩
+  · exact mem_factorDifferenceSet_iff.mpr ⟨963840, by norm_num⟩
+  · exact mem_factorDifferenceSet_iff.mpr ⟨1001280, by norm_num⟩
+  · exact mem_factorDifferenceSet_iff.mpr ⟨1458030, by norm_num⟩
+  · exact mem_factorDifferenceSet_iff.mpr ⟨4015680, by norm_num⟩
+  · exact mem_factorDifferenceSet_iff.mpr ⟨1630776, by norm_num⟩
+  · exact mem_factorDifferenceSet_iff.mpr ⟨1661240, by norm_num⟩
+  · exact mem_factorDifferenceSet_iff.mpr ⟨1711560, by norm_num⟩
+  · exact mem_factorDifferenceSet_iff.mpr ⟨1732920, by norm_num⟩
+  · exact mem_factorDifferenceSet_iff.mpr ⟨2031330, by norm_num⟩
+  · exact mem_factorDifferenceSet_iff.mpr ⟨4257480, by norm_num⟩
+
+/-- Table 17: rows `X = 20152, 132209, 279224, 425656, 638792, 2412487`, columns `b = 16464789440, 245403604160, 660836093120`. -/
+theorem table17 : ∀ N ∈ ({16464789440, 245403604160, 660836093120} : Finset ℕ),
+    ∀ d ∈ ({40304, 264418, 558448, 851312, 1277584, 4824974} : Finset ℕ), d ∈ factorDifferenceSet N := by
+  simp only [Finset.mem_insert, Finset.mem_singleton]
+  rintro N (rfl | rfl | rfl) d (rfl | rfl | rfl | rfl | rfl | rfl)
+  · exact mem_factorDifferenceSet_iff.mpr ⟨259776, by norm_num⟩
+  · exact mem_factorDifferenceSet_iff.mpr ⟨368478, by norm_num⟩
+  · exact mem_factorDifferenceSet_iff.mpr ⟨614592, by norm_num⟩
+  · exact mem_factorDifferenceSet_iff.mpr ⟨889152, by norm_num⟩
+  · exact mem_factorDifferenceSet_iff.mpr ⟨1303104, by norm_num⟩
+  · exact mem_factorDifferenceSet_iff.mpr ⟨4831794, by norm_num⟩
+  · exact mem_factorDifferenceSet_iff.mpr ⟨991584, by norm_num⟩
+  · exact mem_factorDifferenceSet_iff.mpr ⟨1025442, by norm_num⟩
+  · exact mem_factorDifferenceSet_iff.mpr ⟨1137312, by norm_num⟩
+  · exact mem_factorDifferenceSet_iff.mpr ⟨1306272, by norm_num⟩
+  · exact mem_factorDifferenceSet_iff.mpr ⟨1616736, by norm_num⟩
+  · exact mem_factorDifferenceSet_iff.mpr ⟨4925646, by norm_num⟩
+  · exact mem_factorDifferenceSet_iff.mpr ⟨1626336, by norm_num⟩
+  · exact mem_factorDifferenceSet_iff.mpr ⟨1647198, by norm_num⟩
+  · exact mem_factorDifferenceSet_iff.mpr ⟨1719072, by norm_num⟩
+  · exact mem_factorDifferenceSet_iff.mpr ⟨1835232, by norm_num⟩
+  · exact mem_factorDifferenceSet_iff.mpr ⟨2067744, by norm_num⟩
+  · exact mem_factorDifferenceSet_iff.mpr ⟨5091534, by norm_num⟩
+
+/-- Table 18: rows `X = 87780, 156180, 239880, 263508, 1088472, 2955480`, columns `b = 31237747200, 152482726825, 519632064000`. -/
+theorem table18 : ∀ N ∈ ({31237747200, 152482726825, 519632064000} : Finset ℕ),
+    ∀ d ∈ ({175560, 312360, 479760, 527016, 2176944, 5910960} : Finset ℕ), d ∈ factorDifferenceSet N := by
+  simp only [Finset.mem_insert, Finset.mem_singleton]
+  rintro N (rfl | rfl | rfl) d (rfl | rfl | rfl | rfl | rfl | rfl)
+  · exact mem_factorDifferenceSet_iff.mpr ⟨394680, by norm_num⟩
+  · exact mem_factorDifferenceSet_iff.mpr ⟨471720, by norm_num⟩
+  · exact mem_factorDifferenceSet_iff.mpr ⟨595920, by norm_num⟩
+  · exact mem_factorDifferenceSet_iff.mpr ⟨634584, by norm_num⟩
+  · exact mem_factorDifferenceSet_iff.mpr ⟨2205456, by norm_num⟩
+  · exact mem_factorDifferenceSet_iff.mpr ⟨5921520, by norm_num⟩
+  · exact mem_factorDifferenceSet_iff.mpr ⟨800470, by norm_num⟩
+  · exact mem_factorDifferenceSet_iff.mpr ⟨841130, by norm_num⟩
+  · exact mem_factorDifferenceSet_iff.mpr ⟨916570, by norm_num⟩
+  · exact mem_factorDifferenceSet_iff.mpr ⟨942166, by norm_num⟩
+  · exact mem_factorDifferenceSet_iff.mpr ⟨2312794, by norm_num⟩
+  · exact mem_factorDifferenceSet_iff.mpr ⟨5962330, by norm_num⟩
+  · exact mem_factorDifferenceSet_iff.mpr ⟨1452360, by norm_num⟩
+  · exact mem_factorDifferenceSet_iff.mpr ⟨1475160, by norm_num⟩
+  · exact mem_factorDifferenceSet_iff.mpr ⟨1519440, by norm_num⟩
+  · exact mem_factorDifferenceSet_iff.mpr ⟨1535016, by norm_num⟩
+  · exact mem_factorDifferenceSet_iff.mpr ⟨2611056, by norm_num⟩
+  · exact mem_factorDifferenceSet_iff.mpr ⟨6084240, by norm_num⟩
+
+/-- Table 19: rows `X = 13937, 24864, 139678, 588192, 938631, 4161696`, columns `b = 15385043520, 34975886400, 1733301884160`. -/
+theorem table19 : ∀ N ∈ ({15385043520, 34975886400, 1733301884160} : Finset ℕ),
+    ∀ d ∈ ({27874, 49728, 279356, 1176384, 1877262, 8323392} : Finset ℕ), d ∈ factorDifferenceSet N := by
+  simp only [Finset.mem_insert, Finset.mem_singleton]
+  rintro N (rfl | rfl | rfl) d (rfl | rfl | rfl | rfl | rfl | rfl)
+  · exact mem_factorDifferenceSet_iff.mpr ⟨249634, by norm_num⟩
+  · exact mem_factorDifferenceSet_iff.mpr ⟨253008, by norm_num⟩
+  · exact mem_factorDifferenceSet_iff.mpr ⟨373604, by norm_num⟩
+  · exact mem_factorDifferenceSet_iff.mpr ⟨1202256, by norm_num⟩
+  · exact mem_factorDifferenceSet_iff.mpr ⟨1893582, by norm_num⟩
+  · exact mem_factorDifferenceSet_iff.mpr ⟨8327088, by norm_num⟩
+  · exact mem_factorDifferenceSet_iff.mpr ⟨375074, by norm_num⟩
+  · exact mem_factorDifferenceSet_iff.mpr ⟨377328, by norm_num⟩
+  · exact mem_factorDifferenceSet_iff.mpr ⟨466844, by norm_num⟩
+  · exact mem_factorDifferenceSet_iff.mpr ⟨1234416, by norm_num⟩
+  · exact mem_factorDifferenceSet_iff.mpr ⟨1914162, by norm_num⟩
+  · exact mem_factorDifferenceSet_iff.mpr ⟨8331792, by norm_num⟩
+  · exact mem_factorDifferenceSet_iff.mpr ⟨2633246, by norm_num⟩
+  · exact mem_factorDifferenceSet_iff.mpr ⟨2633568, by norm_num⟩
+  · exact mem_factorDifferenceSet_iff.mpr ⟨2647876, by norm_num⟩
+  · exact mem_factorDifferenceSet_iff.mpr ⟨2883936, by norm_num⟩
+  · exact mem_factorDifferenceSet_iff.mpr ⟨3233778, by norm_num⟩
+  · exact mem_factorDifferenceSet_iff.mpr ⟨8729952, by norm_num⟩
 
 end Erdos885
